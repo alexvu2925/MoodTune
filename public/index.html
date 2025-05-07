@@ -1,12 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Express</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
-    <h1>Express</h1>
-    <p>Welcome to Express</p>
+    <div class="container">
+        <div class="login-section">
+            <div class="logo">
+                Your Logo
+            </div>
+            <h1>Sign in</h1>
+            <p>If you don't have an account register<br>
+            <a href="#">You can Register here !</a></p>
+          <form>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="Enter your Password">
+            </div>
+            <div class="options">
+              <div class="remember-me">
+                <input type="checkbox" id="remember-me">
+                <label for="remember-me">Remember me</label>
+              </div>
+              <a href="#">Forgot Password ?</a>
+            </div>
+            <button type="submit">Login</button>
+          </form>
+        </div>
+        <div class="decorative-section">
+          <div class="character"></div>
+          <h2>Sign in to name</h2>
+          <p>Lorem Ipsum is simply</p>
+        </div>
+      </div>
 </body>
 </html>
