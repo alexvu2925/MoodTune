@@ -38,6 +38,7 @@ CREATE TABLE `Admin` (
 
 LOCK TABLES `Admin` WRITE;
 /*!40000 ALTER TABLE `Admin` DISABLE KEYS */;
+INSERT INTO `Admin` VALUES ('a908c5a1-2b98-11f0-8cfb-96c033798aa1','filter_explicit_content','true','Hide songs marked as explicit');
 /*!40000 ALTER TABLE `Admin` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -86,7 +87,7 @@ CREATE TABLE `Mood_history` (
   PRIMARY KEY (`entry_id`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `Mood_history_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `Users` (`user_id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -95,6 +96,7 @@ CREATE TABLE `Mood_history` (
 
 LOCK TABLES `Mood_history` WRITE;
 /*!40000 ALTER TABLE `Mood_history` DISABLE KEYS */;
+INSERT INTO `Mood_history` VALUES (1,'6f5cc28e-2b98-11f0-8cfb-96c033798aa1','happy','2025-05-07 23:11:51'),(2,'6f5cc28e-2b98-11f0-8cfb-96c033798aa1','relaxed','2025-05-07 23:11:51');
 /*!40000 ALTER TABLE `Mood_history` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -123,6 +125,7 @@ CREATE TABLE `Playlists` (
 
 LOCK TABLES `Playlists` WRITE;
 /*!40000 ALTER TABLE `Playlists` DISABLE KEYS */;
+INSERT INTO `Playlists` VALUES ('a913989f-2b98-11f0-8cfb-96c033798aa1','6f5cc28e-2b98-11f0-8cfb-96c033798aa1','happy','Feel Good Mix','2025-05-07 23:11:52');
 /*!40000 ALTER TABLE `Playlists` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -155,6 +158,7 @@ CREATE TABLE `Tracks` (
 
 LOCK TABLES `Tracks` WRITE;
 /*!40000 ALTER TABLE `Tracks` DISABLE KEYS */;
+INSERT INTO `Tracks` VALUES ('a915624a-2b98-11f0-8cfb-96c033798aa1','a913989f-2b98-11f0-8cfb-96c033798aa1','6habFhsOp2NvshLv26DqMb','Happy','Pharrell Williams','G I R L',0.9,0.8,0.7);
 /*!40000 ALTER TABLE `Tracks` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -184,6 +188,7 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `Users` WRITE;
 /*!40000 ALTER TABLE `Users` DISABLE KEYS */;
+INSERT INTO `Users` VALUES ('100000','admin','admin@moodtune.com.au','adminmoodtune','neutral','2025-05-07 22:45:56'),('4cc1ad52-2b98-11f0-8cfb-96c033798aa1','testuser2','test2@example.com','hashedpassword','happy','2025-05-07 23:09:17'),('6f5cc28e-2b98-11f0-8cfb-96c033798aa1','testuser3','test3@example.com','hashedpassword','happy','2025-05-07 23:10:15'),('9c9fe73f-2b97-11f0-8cfb-96c033798aa1','testuser','test@example.com','hashedpassword','happy','2025-05-07 23:04:21'),('a9039e14-2b98-11f0-8cfb-96c033798aa1','testuser4','test4@example.com','hashedpassword','happy','2025-05-07 23:11:51');
 /*!40000 ALTER TABLE `Users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -196,4 +201,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-05-06  2:53:21
+-- Dump completed on 2025-05-07 23:20:42
