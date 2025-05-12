@@ -1,12 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 body {
   padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif, 'Poppins';
   margin: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #f5f5f5;
+  background-color: #f0f2f5;
 }
 
 a {
@@ -16,8 +18,11 @@ a {
 .container {
   display: flex;
   width: 100%;
-  max-width: 900px;
-  height: 550px;
+  max-width: 95%;
+  background-color: #fff;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .logo {
@@ -90,10 +95,13 @@ a {
 .remember-me {
   display: flex;
   align-items: center;
+  color: #555
 }
 
 .remember-me input {
-  margin-right: 5px;
+  margin-right: 8px;
+  accent-color: #7935D2;
+  vertical-align: middle;
 }
 
 .options a {
@@ -116,25 +124,32 @@ button:hover {
 }
 
 .decorative-section {
-  flex: 1;
-  background-color: #1a2a44;
+  flex-basis: 50%; /* Takes up the other half of the container */
+  background: radial-gradient(circle at center, #1e0a45, #0d031f); /* Dark gradient background */
   color: #fff;
-  padding: 40px;
-  border-radius: 10px;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  text-align: center;
 }
 
 .decorative-section h2 {
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.decorative-section p {
-  font-size: 14px;
-  opacity: 0.8;
+  font-size: 36px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 0;
 }
 
 /* Placeholder for character image, ignored as requested */
 .character {
-  height: 200px;
-  margin-bottom: 20px;
+  width: 250px; /* Adjust width as needed */
+  height: 250px; /* Adjust height as needed */
+  /* --- IMPORTANT: REPLACE THIS PATH --- */
+  background-image: url("/images/3342612.webp");
+  background-size: contain; /* Ensures the image fits without cropping */
+  background-repeat: no-repeat;
+  background-position: center; /* Centers the image */
+  margin-bottom: 30px; /* Space below the image */
 }
