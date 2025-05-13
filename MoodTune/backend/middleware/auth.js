@@ -1,43 +1,29 @@
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+// Authentication middleware for session-based auth using Passport
+const { User } = require('../models/User');
 
-// Protect routes
-exports.protect = async (req, res, next) => {
-  let token;
-
-  // Check for token in Authorization header
-  if (
-    req.headers.authorization &&
-    req.headers.authorization.startsWith('Bearer')
-  ) {
-    // Set token from Bearer token in header
-    token = req.headers.authorization.split(' ')[1];
-  } 
-  // Check for token in cookies
-  else if (req.cookies.token) {
-    token = req.cookies.token;
+// Middleware to protect routes
+const protect = (req, res, next) => {
+  // Check if user is authenticated through Passport
+  if (req.isAuthenticated()) {
+    return next();
   }
 
-  // Make sure token exists
-  if (!token) {
-    return res.status(401).json({
-      success: false,
-      message: 'Not authorized to access this route'
-    });
+  // If not authenticated
+  return res.status(401).json({
+    success: false,
+    message: 'Not authorized to access this route'
+  });
+};
+
+// Middleware to pass current user to response locals
+const passUserToLocals = async (req, res, next) => {
+  if (req.isAuthenticated() && req.user) {
+    res.locals.user = req.user;
   }
+  next();
+};
 
-  try {
-    // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    // Set user in request
-    req.user = await User.findById(decoded.id);
-
-    next();
-  } catch (err) {
-    return res.status(401).json({
-      success: false,
-      message: 'Not authorized to access this route'
-    });
-  }
+module.exports = {
+  protect,
+  passUserToLocals
 }; 

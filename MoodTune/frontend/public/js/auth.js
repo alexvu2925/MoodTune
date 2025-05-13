@@ -11,6 +11,7 @@ const Auth = (() => {
   
   // State
   let isAuthenticated = false;
+  let currentUser = null;
   
   // Initialize auth
   const init = () => {
@@ -76,7 +77,7 @@ const Auth = (() => {
     // Load user profile data
     try {
       const response = await API.getProfile();
-      const { username, email } = response.data;
+      const { username, email, favorite_mood } = response.data;
       
       // Update form values
       document.getElementById('profile-username').value = username;
@@ -97,24 +98,26 @@ const Auth = (() => {
   const loadUserHistory = async () => {
     try {
       const response = await API.getUserHistory();
-      const { moods, songs } = response.data;
+      const history = response.data;
       
       // Display mood history
       const moodHistoryContainer = document.getElementById('mood-history');
       moodHistoryContainer.innerHTML = '';
       
-      if (moods.length === 0) {
+      const moodEntries = history.filter(entry => entry.mood);
+      
+      if (moodEntries.length === 0) {
         moodHistoryContainer.innerHTML = '<p>No mood history yet.</p>';
       } else {
-        moods.forEach(mood => {
-          const date = new Date(mood.timestamp);
+        moodEntries.forEach(entry => {
+          const date = new Date(entry.created_at);
           const formattedDate = date.toLocaleString();
           
           const moodItem = document.createElement('div');
           moodItem.classList.add('history-item');
           moodItem.innerHTML = `
             <div>
-              <strong>${mood.mood}</strong>
+              <strong>${entry.mood}</strong>
               <p>${formattedDate}</p>
             </div>
           `;
@@ -127,19 +130,21 @@ const Auth = (() => {
       const songHistoryContainer = document.getElementById('song-history');
       songHistoryContainer.innerHTML = '';
       
-      if (songs.length === 0) {
+      const songEntries = history.filter(entry => entry.track_id);
+      
+      if (songEntries.length === 0) {
         songHistoryContainer.innerHTML = '<p>No song history yet.</p>';
       } else {
-        songs.forEach(song => {
-          const date = new Date(song.timestamp);
+        songEntries.forEach(entry => {
+          const date = new Date(entry.created_at);
           const formattedDate = date.toLocaleString();
           
           const songItem = document.createElement('div');
           songItem.classList.add('history-item');
           songItem.innerHTML = `
             <div>
-              <strong>${song.title}</strong>
-              <p>${song.artist}</p>
+              <strong>${entry.track_name}</strong>
+              <p>${entry.artist_name}</p>
             </div>
             <p>${formattedDate}</p>
           `;
@@ -162,8 +167,8 @@ const Auth = (() => {
     try {
       const response = await API.login({ email, password });
       
-      // Save token
-      localStorage.setItem('token', response.token);
+      // Set current user
+      currentUser = response.data;
       
       // Update UI
       updateUI(true);
@@ -197,8 +202,8 @@ const Auth = (() => {
     try {
       const response = await API.register({ username, email, password });
       
-      // Save token
-      localStorage.setItem('token', response.token);
+      // Set current user
+      currentUser = response.data;
       
       // Update UI
       updateUI(true);
@@ -223,7 +228,10 @@ const Auth = (() => {
     const email = document.getElementById('profile-email').value;
     
     try {
-      await API.updateProfile({ username, email });
+      const response = await API.updateProfile({ username, email });
+      
+      // Update current user
+      currentUser = response.data;
       
       // Show success message
       UI.showAlert('Profile updated successfully!', 'success');
@@ -237,21 +245,12 @@ const Auth = (() => {
   };
   
   // Check if user is authenticated
-  const checkAuth = () => {
-    const token = localStorage.getItem('token');
-    
-    if (token) {
-      // Update UI
+  const checkAuth = async () => {
+    try {
+      const response = await API.getProfile();
+      currentUser = response.data;
       updateUI(true);
-      
-      // Verify token with server
-      API.getProfile()
-        .catch(() => {
-          // If token is invalid, log out
-          logout();
-        });
-    } else {
-      // Update UI
+    } catch (error) {
       updateUI(false);
     }
   };
@@ -260,38 +259,47 @@ const Auth = (() => {
   const updateUI = (authenticated) => {
     isAuthenticated = authenticated;
     
-    const loggedInLinks = document.querySelectorAll('.logged-in');
-    const loggedOutLinks = document.querySelectorAll('.logged-out');
-    
+    // Update visible elements
     if (authenticated) {
-      loggedInLinks.forEach(link => link.style.display = 'flex');
-      loggedOutLinks.forEach(link => link.style.display = 'none');
+      loginBtn.style.display = 'none';
+      registerBtn.style.display = 'none';
+      logoutBtn.style.display = 'inline-block';
+      profileBtn.style.display = 'inline-block';
+      document.querySelectorAll('.logged-out').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.logged-in').forEach(el => el.style.display = 'block');
     } else {
-      loggedInLinks.forEach(link => link.style.display = 'none');
-      loggedOutLinks.forEach(link => link.style.display = 'flex');
+      loginBtn.style.display = 'inline-block';
+      registerBtn.style.display = 'inline-block';
+      logoutBtn.style.display = 'none';
+      profileBtn.style.display = 'none';
+      document.querySelectorAll('.logged-out').forEach(el => el.style.display = 'block');
+      document.querySelectorAll('.logged-in').forEach(el => el.style.display = 'none');
     }
   };
   
   // Logout
-  const logout = () => {
-    // Clear token
-    localStorage.removeItem('token');
-    
-    // Update UI
-    updateUI(false);
-    
-    // Show success message
-    UI.showAlert('Logged out successfully!', 'success');
-    
-    // Redirect to home
-    window.location.href = '/';
+  const logout = async () => {
+    try {
+      await API.logout();
+      
+      // Clear current user
+      currentUser = null;
+      
+      // Update UI
+      updateUI(false);
+      
+      // Show success message
+      UI.showAlert('Logged out successfully', 'success');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
   
-  // Return public methods
+  // Public API
   return {
     init,
-    checkAuth,
     logout,
-    isAuthenticated: () => isAuthenticated
+    isAuthenticated: () => isAuthenticated,
+    getCurrentUser: () => currentUser
   };
 })(); 

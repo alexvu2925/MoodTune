@@ -1,6 +1,87 @@
-# MoodTune
+# MoodTune - Mood-Based Music Recommendation Platform
 
-MoodTune is a web application that recommends music based on your mood using the Spotify Web API. Select how you're feeling, and get personalized song recommendations that match your emotional state.
+MoodTune is a web application that provides personalized music recommendations based on your mood. The platform uses the Spotify API to suggest songs that match how you're feeling.
+
+## New UI Design with Frosted Glass
+
+The frontend has been completely redesigned with a modern, elegant UI featuring frosted glass effects and a dark theme. The new design focuses on enhancing user experience through:
+
+- **Frosted Glass Effect**: Used on cards, modals, and the header to create depth and visual hierarchy
+- **Modern Dark Theme**: Dark background with colorful accents that reduce eye strain
+- **Smooth Animations**: Subtle animations for interactions and transitions
+- **Responsive Design**: Fully optimized for all device sizes
+- **Accessibility Improvements**: Enhanced contrast, keyboard navigation, and readable typography
+
+## Key Features
+
+- Select your mood to get personalized music recommendations
+- Search for specific songs or artists
+- Preview 30-second song samples directly in the application
+- Save favorite tracks to your profile
+- Create and manage playlists based on your mood
+- View your listening history and mood patterns
+
+## Technical Implementation
+
+The frontend is built using:
+
+- **HTML5**: Semantic markup for better accessibility
+- **CSS3**: Advanced features including CSS variables, flexbox, grid, and backdrop-filter
+- **JavaScript**: Modern ES6+ techniques with modular code organization
+- **Responsive Design**: Mobile-first approach that works on all screen sizes
+- **Frosted Glass Effect**: Implemented using CSS backdrop-filter with fallbacks for browser compatibility
+
+### Frosted Glass Effect Implementation
+
+The frosted glass effect is created using multiple techniques:
+
+```css
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+```
+
+For enhanced realism, we added subtle gradient overlays and proper lighting effects on interactive elements.
+
+## Getting Started
+
+1. Clone the repository
+2. Navigate to the project directory
+3. Set up environment variables (see `.env.example`)
+4. Install dependencies with `npm install`
+5. Start the development server with `npm run dev`
+
+## Browser Compatibility
+
+The frosted glass effect relies on `backdrop-filter`, which is supported in most modern browsers:
+- Chrome 76+
+- Firefox 70+
+- Safari 9+
+- Edge 17+
+
+For older browsers, a graceful fallback is provided using semi-transparent backgrounds.
+
+## API Integration
+
+MoodTune integrates with the Spotify Web API to:
+- Fetch music recommendations based on audio features
+- Get song previews
+- Access user playlists (with authentication)
+- Search the Spotify catalog
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- Spotify Web API for providing music data
+- Font Awesome for icons
+- Google Fonts for typography
 
 ## Features
 

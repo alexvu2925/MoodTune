@@ -3,23 +3,14 @@ const API = (() => {
   // API base URL
   const baseUrl = '/api';
   
-  // Get auth token from localStorage
-  const getToken = () => localStorage.getItem('token');
-  
-  // Headers with auth token
-  const authHeaders = () => ({
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${getToken()}`
-  });
-  
   // Parse response
   const parseResponse = async (response) => {
     const data = await response.json();
     
     if (!response.ok) {
-      // Check if token expired
+      // Check if user not authenticated
       if (response.status === 401) {
-        // Clear token and redirect to login
+        // Clear user info and redirect to login
         Auth.logout();
       }
       
@@ -36,7 +27,8 @@ const API = (() => {
       const response = await fetch(`${baseUrl}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(userData)
+        body: JSON.stringify(userData),
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -46,7 +38,8 @@ const API = (() => {
       const response = await fetch(`${baseUrl}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(userData)
+        body: JSON.stringify(userData),
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -54,7 +47,7 @@ const API = (() => {
     
     logout: async () => {
       const response = await fetch(`${baseUrl}/auth/logout`, {
-        headers: authHeaders()
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -62,7 +55,7 @@ const API = (() => {
     
     getProfile: async () => {
       const response = await fetch(`${baseUrl}/auth/me`, {
-        headers: authHeaders()
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -71,8 +64,9 @@ const API = (() => {
     updateProfile: async (userData) => {
       const response = await fetch(`${baseUrl}/users/update`, {
         method: 'PUT',
-        headers: authHeaders(),
-        body: JSON.stringify(userData)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData),
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -81,7 +75,7 @@ const API = (() => {
     // User history
     getUserHistory: async () => {
       const response = await fetch(`${baseUrl}/users/history`, {
-        headers: authHeaders()
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -90,7 +84,7 @@ const API = (() => {
     clearHistory: async () => {
       const response = await fetch(`${baseUrl}/users/history`, {
         method: 'DELETE',
-        headers: authHeaders()
+        credentials: 'include' // Important for cookies
       });
       
       return parseResponse(response);
@@ -106,12 +100,10 @@ const API = (() => {
     searchTracks: async (query) => {
       const url = `${baseUrl}/spotify/search?q=${encodeURIComponent(query)}&type=track`;
       
-      let headers = { 'Content-Type': 'application/json' };
-      if (getToken()) {
-        headers = authHeaders();
-      }
+      const response = await fetch(url, { 
+        credentials: 'include' // Important for cookies
+      });
       
-      const response = await fetch(url, { headers });
       const data = await parseResponse(response);
       
       return data.data.tracks.items;
@@ -121,12 +113,10 @@ const API = (() => {
     getMoodBasedRecommendations: async (mood) => {
       const url = `${baseUrl}/spotify/recommendations/mood/${mood}`;
       
-      let headers = { 'Content-Type': 'application/json' };
-      if (getToken()) {
-        headers = authHeaders();
-      }
+      const response = await fetch(url, { 
+        credentials: 'include' // Important for cookies
+      });
       
-      const response = await fetch(url, { headers });
       const data = await parseResponse(response);
       
       return data.data.tracks;
@@ -136,12 +126,10 @@ const API = (() => {
     getAudioFeatures: async (trackId) => {
       const url = `${baseUrl}/spotify/audio-features/${trackId}`;
       
-      let headers = { 'Content-Type': 'application/json' };
-      if (getToken()) {
-        headers = authHeaders();
-      }
+      const response = await fetch(url, { 
+        credentials: 'include' // Important for cookies
+      });
       
-      const response = await fetch(url, { headers });
       return parseResponse(response);
     }
   };
