@@ -1,44 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="/stylesheets/LoginPage.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in to MoodTone</title>
 </head>
-
 <body>
-    <div class="container">
-        <div class="login-section">
-            <div class="logo">
-                Your Logo
-            </div>
-            <h1>Sign in</h1>
-            <p>Don't have an account?<br>
-            <a href="#">Register here!</a></p>
-          <form>
-            <div class="form-group">
-              <label for="email">Email or username</label>
-              <input type="email" id="email" placeholder="Enter your email address or username">
-            </div>
-            <div class="form-group">
-              <label for="password">Password</label>
-              <input type="password" id="password" placeholder="Enter your Password">
-            </div>
-            <div class="options">
-              <div class="remember-me">
-                <input type="checkbox" id="remember-me">
-                <label for="remember-me">Remember me</label>
-              </div>
-              <a href="#">Forgot Password ?</a>
-            </div>
-            <button type="submit">Login</button>
-          </form>
+  <div>
+    <div>
+      <div>Your Logo</div>
+      <h2>Sign in</h2>
+      <p>Don't have an account? <a href="/users/register">Register here!</a></p>
+      <form action="/users/login" method="post">
+        <div>
+          <label for="email">Email or username</label>
+          <input type="email" name="email" placeholder="Email or username" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
         </div>
-        <div class="decorative-section">
-          <div class="character"></div>
-          <h2>Sign in to MoodTone</h2>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" name="password" placeholder="Password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" required>
         </div>
-      </div>
+        <div>
+          <div>
+            <input type="checkbox" name="remember" id="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+    <footer>
+      <p>Sign in to MoodTone</p>
+    </footer>
+  </div>
+  <script>
+    // Check for error query parameter and display message
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error')) {
+      const errorMessage = document.getElementById('error-message');
+      errorMessage.textContent = 'Invalid email or password';
+      errorMessage.style.display = 'block';
+    }
+  </script>
 </body>
 </html>

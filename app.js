@@ -8,12 +8,28 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+// Load environment variables if not in production
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+}
+
+// Middleware
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(require('express-flash')());
+app.use(require('express-session')({
+  secret: process.env.SESSION_SECRET || 'your-secret-key',
+  resave: false,
+  saveUninitialized: false
+}));
+app.use(require('passport').initialize());
+app.use(require('passport').session());
+app.use(require('method-override')('_method'));
 
+// Mount routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 

@@ -1,88 +1,77 @@
-const express = require('express');
-const router = express.Router();
-const db = require('./db'); // adjust to '../db' if db.js is outside the routes folder
-// Import bcrypt for password hashing
-const bcrypt = require('bcryptjs');
+var express = require('express');
+var router = express.Router();
+const bcrypt = require('bcrypt');
+const passport = require('passport');
 
-// GET /users (optional test route)
-router.get('/', function(req, res) {
-  res.send('respond with a resource');
+// In-memory user storage (replace with database in production)
+const users = [];
+
+// Initialize passport with user lookup functions
+const initializePassport = require('../passport-config');
+initializePassport(
+  passport,
+  email => users.find(user => user.email === email),
+  id => users.find(user => user.id === id)
+);
+
+/* GET users listing */
+router.get('/', (req, res) => {
+  res.json(users);
 });
 
-// POST /users/register - Register a new user
-router.post('/register', (req, res) => {
-  const { username, email, password, favorite_mood } = req.body;
+/* GET register page */
+router.get('/register', checkNotAuthenticated, (req, res) => {
+  res.sendFile('register.html', { root: 'public' }); // We’ll create this later
+});
 
-  // Check if the input is valid
-  if (!username || !email || !password || !favorite_mood) {
-    return res.status(400).json({ message: 'Username, email, password, and favorite_mood are required' });
-  }
-
-  // Hash the password before storing it
-  var saltRounds = 10;
-
-  bcrypt.hash(password, saltRounds, function(err, hash) {
-    if (err) {
-      console.error('Hashing error:', err);
-      return res.status(500).json({ message: 'Error hashing password' });
-    }
-
-    const query = `
-      INSERT INTO Users (user_id, username, email, password, favorite_mood, created_at)
-      VALUES (UUID(), ?, ?, ?, ?, NOW())
-    `;
-
-    db.query(query, [username, email, hash, favorite_mood], (databaseError, result) => {
-      if (databaseError) {
-        console.error('Database error:', databaseError);
-        // Check for database error like duplicate entry
-        if (databaseError.code === 'ER_DUP_ENTRY') {
-          return res.status(409).json({ message: 'Email already exists' });
-        }
-        return res.status(500).json({ message: 'Registering error: Database operation failed' });
-      }
-      res.status(201).json({ message: 'User registered successfully' });
+/* POST to register a new user */
+router.post('/register', checkNotAuthenticated, async (req, res) => {
+  try {
+    const hashedPassword = await bcrypt.hash(req.body.password, 10);
+    users.push({
+      id: Date.now().toString(),
+      name: req.body.name,
+      email: req.body.email,
+      password: hashedPassword
     });
+    res.redirect('/users/login');
+  } catch {
+    res.redirect('/users/register');
+  }
+});
+
+/* GET login page */
+router.get('/login', checkNotAuthenticated, (req, res) => {
+  res.sendFile('LoginPage.html', { root: 'public' }); // Serve the static HTML file
+});
+
+/* POST to login */
+router.post('/login', checkNotAuthenticated, passport.authenticate('local', {
+  successRedirect: '/',
+  failureRedirect: '/users/login',
+  failureFlash: true
+}));
+
+/* DELETE to logout */
+router.delete('/logout', (req, res) => {
+  req.logOut((err) => { // Add callback for async logout
+    if (err) return next(err);
+    res.redirect('/users/login');
   });
 });
 
-// POST /users/login - Authenticate user
-router.post('/login', (req, res) => {
-  const { email, password } = req.body;
-
-  // Check if input is valid
-  if (!email || !password) {
-    return res.status(400).json({ message: 'Email and password are required' });
+function checkAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
   }
+  res.redirect('/users/login');
+}
 
-  // Query to find the user by email
-  const query = `SELECT * FROM Users WHERE email = ? AND password = ?`;
-
-  db.query(query, [email, password], (err, results) => {
-    if (err) {
-      console.error('Login error:', err);
-      return res.status(500).send('Login failed');
-    }
-    if (results.length === 0) {
-      return res.status(401).send('Invalid email or password');
-    }
-
-    const user = results[0];
-    // Compare the hashed password with the provided password
-    bcrypt.compare(password, user.password, (compareErr, isMatch) => {
-      if (compareErr) {
-        console.error('Password comparison error:', compareErr);
-        return res.status(500).send('Login failed');
-      }
-      if (isMatch) {
-        // Sent user data without password
-      }
-      if (!isMatch) {
-        return res.status(401).send('Invalid email or password');
-      }
-    });
-    res.status(200).json({ message: '✅ Login successful', user: results[0] });
-  });
-});
+function checkNotAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return res.redirect('/');
+  }
+  next();
+}
 
 module.exports = router;
