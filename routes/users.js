@@ -6,12 +6,28 @@ const passport = require('passport');
 // In-memory user storage (replace with database in production)
 const users = [];
 
+// Middleware to check if user is authenticated
+function checkAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.redirect('/users/login');
+}
+
+// Middleware to check if user is not authenticated
+function checkNotAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return res.redirect('/');
+  }
+  next();
+}
+
 // Initialize passport with user lookup functions
 const initializePassport = require('../passport-config');
 initializePassport(
   passport,
-  email => users.find(user => user.email === email),
-  id => users.find(user => user.id === id)
+  (email) => users.find((user) => user.email === email),
+  (id) => users.find((user) => user.id === id)
 );
 
 /* GET users listing */
@@ -21,7 +37,7 @@ router.get('/', (req, res) => {
 
 /* GET register page */
 router.get('/register', checkNotAuthenticated, (req, res) => {
-  res.sendFile('register.html', { root: 'public' }); // We’ll create this later
+  res.sendFile('RegisterPage.html', { root: 'public' }); // We’ll create this later
 });
 
 /* POST to register a new user */
@@ -35,7 +51,7 @@ router.post('/register', checkNotAuthenticated, async (req, res) => {
       password: hashedPassword
     });
     res.redirect('/users/login');
-  } catch {
+  } catch (error) {
     res.redirect('/users/register');
   }
 });
@@ -59,19 +75,5 @@ router.delete('/logout', (req, res) => {
     res.redirect('/users/login');
   });
 });
-
-function checkAuthenticated(req, res, next) {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  res.redirect('/users/login');
-}
-
-function checkNotAuthenticated(req, res, next) {
-  if (req.isAuthenticated()) {
-    return res.redirect('/');
-  }
-  next();
-}
 
 module.exports = router;
