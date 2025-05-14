@@ -6,11 +6,7 @@ require('dotenv').config();
 
 // Middleware to ensure user is authenticated (can disable for testing)
 function checkAuthenticated(req, res, next) {
-  // You can remove this if testing without login
   return next();
-  // Uncomment if you want to restrict access to logged-in users:
-  // if (req.isAuthenticated()) return next();
-  // res.redirect('/users/login');
 }
 
 // Home page
@@ -52,11 +48,10 @@ router.get('/callback', async (req, res) => {
       }
     );
 
-    const { access_token, refresh_token } = response.data;
+    const { access_token } = response.data;
 
-
-  // Redirect to homepage with token in URL
-  res.redirect(`/?token=${access_token}`);
+    // Redirect to homepage with token in URL
+    res.redirect(`/?token=${access_token}`);
 
   } catch (error) {
     console.error('Spotify token error:', error.response?.data || error.message);
@@ -67,20 +62,36 @@ router.get('/callback', async (req, res) => {
 // Get mood-based recommendations
 router.get('/recommendations', async (req, res) => {
   const access_token = req.query.token;
+  const mood = req.query.mood || 'happy'; // default to happy if not provided
+
   if (!access_token) {
     return res.status(401).send('Missing access token');
   }
 
-  const url = 'https://api.spotify.com/v1/recommendations?limit=10&seed_genres=pop';
+  // Basic mapping of mood to Spotify genres
+  const moodToGenre = {
+    happy: 'dance',
+    sad: 'acoustic',
+    chill: 'chill',
+    energetic: 'edm'
+  };
 
-  console.log('Making manual GET to:', url);
+  const availableGenres = ['pop', 'dance', 'acoustic', 'chill', 'edm'];
+
+  const genre = moodToGenre[mood.toLowerCase()] || 'pop';
+
+  if (!availableGenres.includes(genre)) {
+  return res.status(400).json({ error: 'Invalid genre selected' });
+}
 
   try {
-    const response = await axios.get(url, {
-      headers: { Authorization: `Bearer ${access_token}` }
+    const response = await axios.get('https://api.spotify.com/v1/recommendations', {
+      headers: { Authorization: `Bearer ${access_token}` },
+      params: {
+        limit: 10,
+        seed_genres: genre
+      }
     });
-
-    console.log('Spotify recommendation response:', response.data);
 
     const tracks = response.data.tracks.map(track => ({
       name: track.name,
@@ -101,7 +112,5 @@ router.get('/recommendations', async (req, res) => {
     }
   }
 });
-
-
 
 module.exports = router;
