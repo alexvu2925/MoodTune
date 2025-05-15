@@ -1,11 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home - MoodTone</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MoodTune Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    select, button {
+      margin-top: 10px;
+      padding: 8px;
+      font-size: 16px;
+    }
+    ul {
+      margin-top: 20px;
+      padding-left: 0;
+      list-style-type: none;
+    }
+    li {
+      margin-bottom: 15px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    audio {
+      display: block;
+      margin-top: 5px;
+    }
+  </style>
 </head>
 <body>
+<<<<<<< HEAD
   <div>
     <h1>Welcome!</h1>
     <p><a href="/spotify/login">Connect to Spotify</a></p>
@@ -51,5 +82,77 @@
       }
     });
   </script>
+=======
+
+  <h1>Welcome to MoodTune 🎵</h1>
+
+  <p>Select your current mood:</p>
+  <select id="mood">
+    <option value="happy">Happy 😊</option>
+    <option value="sad">Sad 😢</option>
+    <option value="chill">Chill 🧘</option>
+    <option value="energetic">Energetic 💃</option>
+  </select>
+  <button onclick="getRecommendations()">Get Songs</button>
+
+  <ul id="trackList"></ul>
+
+  <form action="/users/logout?_method=DELETE" method="POST">
+    <button type="submit">Logout</button>
+  </form>
+
+<script>
+  async function getRecommendations() {
+  const mood = document.getElementById("mood").value;
+  const list = document.getElementById("trackList");
+  list.innerHTML = "Loading...";
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get("token");
+  console.log("Token from URL:", token);
+
+  try {
+    const res = await fetch(`/recommendations?mood=${mood}&token=${token}`);
+    let data;
+    try {
+      data = await res.json();
+    } catch(parseError) {
+      // Not valid JSON (maybe server crashed and returned a string)
+      list.innerHTML = "<li>Server error: invalid response. Please try again.</li>";
+      console.error("Fetch error: Invalid JSON", parseError);
+      return;
+    }
+    list.innerHTML = "";
+
+    if (data.error) {
+      // If backend sent an error object
+      list.innerHTML = `<li>Error: ${typeof data.error === 'string' ? data.error : JSON.stringify(data.error)}</li>`;
+      console.error("Recommendation error:", data.error);
+      return;
+    }
+
+    if (!Array.isArray(data) || data.length === 0) {
+      list.innerHTML = "<li>No tracks found.</li>";
+      return;
+    }
+
+    data.forEach(track => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <strong>${track.name}</strong> by ${track.artist}<br/>
+        <em>${track.album}</em><br/>
+        ${track.preview_url ? `<audio controls src="${track.preview_url}"></audio>` : 'No preview available'}
+      `;
+      list.appendChild(li);
+    });
+
+  } catch (err) {
+    list.innerHTML = "<li>Error fetching recommendations. Please try again.</li>";
+    console.error("Fetch error:", err);
+  }
+}
+</script>
+
+>>>>>>> ec5c6d5b05345daec03161f51bef5511cb5e0ae2
 </body>
 </html>
