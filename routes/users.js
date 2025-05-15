@@ -69,10 +69,10 @@ router.post('/login', checkNotAuthenticated, passport.authenticate('local', {
 }));
 
 /* DELETE to logout */
-router.delete('/logout', (req, res) => {
+router.delete('/logout', (req, res, next) => {
   req.logOut((err) => { // Add callback for async logout
     if (err) return next(err);
-    res.redirect('/users/login');
+    return res.redirect('/users/login');
   });
 });
 

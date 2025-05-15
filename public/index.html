@@ -8,9 +8,48 @@
 <body>
   <div>
     <h1>Welcome!</h1>
+    <p><a href="/spotify/login">Connect to Spotify</a></p>
+
+    <!-- Search Form -->
+    <form id="search-form">
+      <input type="text" id="search-query" placeholder="Search for a song..." required>
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- Display Search Results -->
+    <div id="search-results">
+      <p>Song: <span id="track-name"></span></p>
+      <p>Artist: <span id="track-artist"></span></p>
+      <p>URI: <span id="track-uri"></span></p>
+    </div>
+
+    <!-- Logout Form -->
     <form action="/users/logout?_method=DELETE" method="POST">
       <button type="submit">Logout</button>
     </form>
   </div>
+  <script>
+    // Handle search form submission
+    document.getElementById('search-form').addEventListener('submit', async (event) => {
+      event.preventDefault(); // Prevent form from submitting traditionally
+
+      const query = document.getElementById('search-query').value;
+      const trackUriElement = document.getElementById('track-uri');
+
+      try {
+        const response = await fetch(`/spotify/search?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+
+        if (response.ok) {
+          trackUriElement.textContent = data.uri || 'No track found';
+        } else {
+          trackUriElement.textContent = 'Error: ' + data;
+        }
+      } catch (error) {
+        trackUriElement.textContent = 'Error occurred during search';
+        console.error('Fetch Error:', error);
+      }
+    });
+  </script>
 </body>
 </html>

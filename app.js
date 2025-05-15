@@ -6,13 +6,18 @@ var dotenv = require('dotenv');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var spotifyRouter = require('./routes/spotify');
 
 var app = express();
 
 // Load environment variables if not in production
-if (process.env.NODE_ENV !== 'production') {
-  dotenv.config();
-}
+dotenv.config();
+  console.log('Loaded Environment Variables:', {
+    CLIENT_ID: process.env.CLIENT_ID,
+    CLIENT_SECRET: process.env.CLIENT_SECRET,
+    REDIRECT_URL: process.env.REDIRECT_URL,
+    SESSION_SECRET: process.env.SESSION_SECRET
+  });
 
 // Middleware
 app.use(logger('dev'));
@@ -32,6 +37,7 @@ app.use(require('method-override')('_method'));
 // Mount routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/spotify', spotifyRouter);
 
 app.use(express.static(path.join(__dirname, 'public')));
 
