@@ -1,3 +1,4 @@
+const session = require('express-session');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
@@ -30,6 +31,8 @@ app.use(require('express-session')({
   resave: false,
   saveUninitialized: false
 }));
+const flash = require('connect-flash');
+app.use(flash());
 app.use(require('passport').initialize());
 app.use(require('passport').session());
 app.use(require('method-override')('_method'));

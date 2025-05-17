@@ -48,8 +48,8 @@
 
     <!-- Display Search Results -->
     <div id="search-results">
-      <p>Song: <span id="track-name"></span></p>
-      <p>Artist: <span id="track-artist"></span></p>
+      <p>Song: <span id="song-name"></span></p>
+      <p>Artist: <span id="artist-name"></span></p>
       <p>URI: <span id="track-uri"></span></p>
     </div>
 
@@ -59,27 +59,37 @@
     </form>
   </div>
   <script>
-    // Handle search form submission
-    document.getElementById('search-form').addEventListener('submit', async (event) => {
-      event.preventDefault(); // Prevent form from submitting traditionally
+  // Handle search form submission
+  document.getElementById('search-form').addEventListener('submit', async (event) => {
+    event.preventDefault(); // Prevent form from submitting traditionally
 
-      const query = document.getElementById('search-query').value;
-      const trackUriElement = document.getElementById('track-uri');
+    const query = document.getElementById('search-query').value;
 
-      try {
-        const response = await fetch(`/spotify/search?q=${encodeURIComponent(query)}`);
-        const data = await response.json();
+    // Get all output elements
+    const songNameElement = document.getElementById('song-name');
+    const artistNameElement = document.getElementById('artist-name');
+    const trackUriElement = document.getElementById('track-uri');
 
-        if (response.ok) {
-          trackUriElement.textContent = data.uri || 'No track found';
-        } else {
-          trackUriElement.textContent = 'Error: ' + data;
-        }
-      } catch (error) {
-        trackUriElement.textContent = 'Error occurred during search';
-        console.error('Fetch Error:', error);
+    try {
+      const response = await fetch(`/spotify/search?q=${encodeURIComponent(query)}`);
+      const data = await response.json();
+
+      if (response.ok) {
+        songNameElement.textContent = data.name || 'No song found';
+        artistNameElement.textContent = data.artist || 'No artist found';
+        trackUriElement.textContent = data.uri || 'No URI found';
+      } else {
+        songNameElement.textContent = '';
+        artistNameElement.textContent = '';
+        trackUriElement.textContent = 'Error: ' + (data.message || 'Unknown error');
       }
-    });
-  </script>
+    } catch (error) {
+      songNameElement.textContent = '';
+      artistNameElement.textContent = '';
+      trackUriElement.textContent = 'Error occurred during search';
+      console.error('Fetch Error:', error);
+    }
+  });
+</script>
 </body>
 </html>

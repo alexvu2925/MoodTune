@@ -68,13 +68,26 @@ router.get('/search', (req, res) => {
     return res.status(401).send('Not authenticated with Spotify. Please login at /spotify/login');
   }
 
-  spotifyApi.searchTracks(q).then(searchData => {
-    const trackUri = searchData.body.tracks.items[0]?.uri || 'No track found';
-    res.json({ uri: trackUri });
-  }).catch(err => {
-    console.error('Search Error:', err);
-    res.status(500).send('Error occurred during search');
-  });
+  spotifyApi.searchTracks(q)
+    .then(searchData => {
+      const firstTrack = searchData.body.tracks.items[0];
+
+      if (!firstTrack) {
+        return res.json({ message: 'No track found' });
+      }
+
+      const trackInfo = {
+        uri: firstTrack.uri,
+        name: firstTrack.name,
+        artist: firstTrack.artists.map(artist => artist.name).join(', ')
+      };
+
+      res.json(trackInfo);
+    })
+    .catch(err => {
+      console.error('Search Error:', err);
+      res.status(500).send('Error occurred during search');
+    });
 });
 
 module.exports = router;

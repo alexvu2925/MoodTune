@@ -1,18 +1,15 @@
 const mysql = require('mysql2');
 
-const connection = mysql.createConnection({
+const pool = mysql.createPool({
   host: 'localhost',
   user: 'root',
   password: 'alex',
-  database: 'moodtune'
+  database: 'moodtune',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
-connection.connect((err) => {
-  if (err) {
-    console.error('Error connecting:', err.stack);
-    return;
-  }
-  console.log('Connected to database');
-});
+console.log('✅ MySQL connection pool created');
 
-module.exports = connection;
+module.exports = pool;
