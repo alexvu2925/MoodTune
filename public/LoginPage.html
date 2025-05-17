@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/stylesheets/LoginPage.css">
 </head>
+
 <body>
   <div class="login-container">
     <div class="decorative-section">
@@ -28,7 +30,8 @@
         <div class="form-group">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" placeholder="Enter your email address or username" required>
-          <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
@@ -37,7 +40,8 @@
         <div class="form-group">
           <label for="password">Password</label>
           <input type="password" id="password" name="password" placeholder="Enter your Password" required>
-          <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
@@ -56,47 +60,7 @@
     </div>
   </div>
 
-  <script>
-    // Check for error query parameter and display message
-    const urlParams = new URLSearchParams(window.location.search);
-    const errorParam = urlParams.get('error');
-    const errorMessageDiv = document.getElementById('error-message');
-
-    if (errorParam) {
-      // You can customize messages based on the error type if needed
-      if (errorParam === 'invalid_credentials') {
-        errorMessageDiv.textContent = 'Invalid email or password. Please try again.';
-      } else {
-        errorMessageDiv.textContent = 'An unknown error occurred. Please try again.';
-      }
-      errorMessageDiv.style.display = 'block';
-    }
-
-    // Adjust icon position based on label and input state
-    // This script remains in the HTML as it directly manipulates the DOM elements of this page.
-    document.querySelectorAll('.form-group input').forEach(input => {
-        const icon = input.nextElementSibling; // Assuming icon is always the next sibling
-        if (icon && icon.classList.contains('input-icon')) {
-            const label = input.previousElementSibling;
-            const adjustIcon = () => {
-                // Check if the input has a value, is focused, or is a placeholder-only input (no preceding label)
-                if (input.value || document.activeElement === input || (input.placeholder && !label)) {
-                     icon.style.top = '70%'; // Position for when text is present or input is active
-                } else {
-                    icon.style.top = '70%'; // Default position if label is above
-                }
-            };
-            input.addEventListener('input', adjustIcon);
-            input.addEventListener('focus', adjustIcon);
-            input.addEventListener('blur', () => { // Re-evaluate on blur
-                if(!input.value){
-                    // Reset to default if input is empty and not focused
-                    icon.style.top = '70%';
-                }
-            });
-            adjustIcon(); // Initial adjustment
-        }
-    });
-  </script>
+  <script src="/javascripts/login.js"></script>
 </body>
+
 </html>

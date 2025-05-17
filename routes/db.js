@@ -2,8 +2,8 @@ const mysql = require('mysql2');
 
 const pool = mysql.createPool({
   host: 'localhost',
-  user: 'root',
-  password: 'alex',
+  user: 'ezra',
+  password: '12345',
   database: 'moodtune',
   waitForConnections: true,
   connectionLimit: 10,
