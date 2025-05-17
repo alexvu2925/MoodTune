@@ -54,45 +54,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
    */
   function displaySearchResults(data) {
-    searchResultsArea.innerHTML = ''; // Clear any previous messages or results.
+    searchResultsArea.innerHTML = ''; // Clear previous results
 
-    // Determine the array of tracks from the data.
-    // This handles different possible structures of the Spotify API response.
-    const tracks = data?.tracks?.items || data?.items || (Array.isArray(data) ? data : []);
+    const tracks = data?.tracks || [];
 
-    if (!tracks || tracks.length === 0) {
+    if (!tracks.length) {
       searchResultsArea.innerHTML = '<p class="search-message">No tracks found. Try a different search!</p>';
       return;
     }
 
-    // Create and append a result item for each track found.
     tracks.forEach(track => {
-      // Create the main container div for the search result item.
       const resultItem = document.createElement('div');
-      resultItem.classList.add('search-result-item', 'glass-gradient'); // Apply styling classes.
+      resultItem.classList.add('search-result-item', 'glass-gradient');
 
-      // Get album artwork URL (uses the first image if available, otherwise a placeholder).
-      const artworkUrl = track.album?.images?.[0]?.url || 'https://placehold.co/150x150/2a2a2a/ffffff?text=No+Art';
-
-      // Get artist names (joins multiple artists with a comma).
-      const artistNames = track.artists?.map(artist => artist.name).join(', ') || 'Unknown Artist';
-
-      // Get the Spotify URL for the track.
-      const spotifyUrl = track.external_urls?.spotify || '#';
-
-      // Populate the result item with HTML content.
       resultItem.innerHTML = `
-          <img src="${artworkUrl}" alt="Album art for ${track.name}" class="result-artwork">
-          <div class="result-info">
-            <h3 class="result-track-name">${track.name || 'Unknown Track'}</h3>
-            <p class="result-artist-name">${artistNames}</p>
-            <a href="${spotifyUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary result-spotify-link">
-              <i class="fab fa-spotify"></i> Listen on Spotify
-            </a>
-          </div>
-        `;
+        <img src="${track.artwork}" alt="Album art for ${track.name}" class="result-artwork">
+        <div class="result-info">
+          <h3 class="result-track-name">${track.name}</h3>
+          <p class="result-artist-name">${track.artist}</p>
+          <a href="${track.spotify_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary result-spotify-link">
+            <i class="fab fa-spotify"></i> Listen on Spotify
+          </a>
+        </div>
+      `;
 
-      searchResultsArea.appendChild(resultItem); // Add the new item to the results area.
+      searchResultsArea.appendChild(resultItem);
     });
   }
+
 });

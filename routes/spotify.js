@@ -61,33 +61,38 @@ router.get('/callback', (req, res) => {
 });
 
 // Route handler for the search endpoint
-router.get('/search', (req, res) => {
+router.get('/search', async (req, res) => {
   const { q } = req.query;
 
-  if (!spotifyApi.getAccessToken()) {
-    return res.status(401).send('Not authenticated with Spotify. Please login at /spotify/login');
+  if (!q || q.trim() === '') {
+    return res.status(400).json({ message: 'Missing search query' });
   }
 
-  spotifyApi.searchTracks(q)
-    .then(searchData => {
-      const firstTrack = searchData.body.tracks.items[0];
+  if (!spotifyApi.getAccessToken()) {
+    return res.status(401).json({ message: 'Not authenticated with Spotify. Please login at /spotify/login' });
+  }
 
-      if (!firstTrack) {
-        return res.json({ message: 'No track found' });
-      }
+  try {
+    const searchData = await spotifyApi.searchTracks(q);
+    const tracks = searchData.body.tracks.items;
 
-      const trackInfo = {
-        uri: firstTrack.uri,
-        name: firstTrack.name,
-        artist: firstTrack.artists.map(artist => artist.name).join(', ')
-      };
+    if (!tracks || tracks.length === 0) {
+      return res.json({ tracks: [] }); // Send empty list to match frontend
+    }
 
-      res.json(trackInfo);
-    })
-    .catch(err => {
-      console.error('Search Error:', err);
-      res.status(500).send('Error occurred during search');
-    });
+    const trackList = tracks.map(track => ({
+      name: track.name,
+      artist: track.artists.map(artist => artist.name).join(', '),
+      album: track.album.name,
+      artwork: track.album.images?.[0]?.url || 'https://placehold.co/150x150?text=No+Art',
+      spotify_url: track.external_urls?.spotify || '#'
+    }));
+
+    res.json({ tracks: trackList }); // 🚨 Make sure it's wrapped as { tracks: [...] }
+  } catch (err) {
+    console.error('Spotify Search Error:', err);
+    res.status(500).json({ message: 'Error occurred during search' });
+  }
 });
 
 module.exports = router;
