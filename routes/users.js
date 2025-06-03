@@ -4,6 +4,7 @@ const bcrypt = require('bcrypt');
 const passport = require('passport');
 const db = require('./db');
 const { v4: uuidv4 } = require('uuid');
+const { body, validationResult } = require('express-validator');
 
 
 // In-memory user storage (replace with database in production)
@@ -46,35 +47,50 @@ router.get('/register', checkNotAuthenticated, (req, res) => {
 });
 
 /* POST to register a new user */
-router.post('/register', checkNotAuthenticated, async (req, res) => {
-  try {
-    const { username, email, password } = req.body;
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const userId = uuidv4();
+router.post(
+  '/register',
+  checkNotAuthenticated,
+  [
+    body('username').trim().escape(),
+    body('email').isEmail().normalizeEmail(),
+    body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters')
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      req.flash('error', errors.array()[0].msg);
+      return res.redirect('/users/register');
+    }
 
-    const sql = `
-      INSERT INTO Users (user_id, username, email, password, created_at)
-      VALUES (?, ?, ?, ?, NOW())
-    `;
+    try {
+      const { username, email, password } = req.body;
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const userId = uuidv4();
 
-    db.query(sql, [userId, username, email, hashedPassword], (err, result) => {
-      if (err) {
-        console.error('Database Insert Error:', err);
-        if (err.code === 'ER_DUP_ENTRY') {
-          req.flash('error', 'duplicate');
-        } else {
-          req.flash('error', 'register_failed');
+      const sql = `
+        INSERT INTO Users (user_id, username, email, password, created_at)
+        VALUES (?, ?, ?, ?, NOW())
+      `;
+
+      db.query(sql, [userId, username, email, hashedPassword], (err, result) => {
+        if (err) {
+          console.error('Database Insert Error:', err);
+          if (err.code === 'ER_DUP_ENTRY') {
+            req.flash('error', 'That username or email is already in use.');
+          } else {
+            req.flash('error', 'Registration failed. Please try again.');
+          }
+          return res.redirect('/users/register');
         }
-        return res.redirect('/users/register');
-      }
-      res.redirect('/users/login');
-    });
-  } catch (err) {
-    console.error('Registration Error:', err);
-    req.flash('error', 'register_failed');
-    res.redirect('/users/register');
+        res.redirect('/users/login');
+      });
+    } catch (err) {
+      console.error('Registration Error:', err);
+      req.flash('error', 'Something went wrong. Please try again.');
+      res.redirect('/users/register');
+    }
   }
-});
+);
 
 
 /* GET login page */
