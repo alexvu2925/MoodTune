@@ -95,4 +95,51 @@ router.get('/search', async (req, res) => {
   }
 });
 
+// suggestions
+router.get('/recommendations', async (req, res) => {
+  const { mood } = req.query;
+
+  if (!mood || mood.trim() === '') {
+    return res.status(400).json({ message: 'Missing mood keyword' });
+  }
+
+  if (!spotifyApi.getAccessToken()) {
+    return res.status(401).json({ message: 'Not authenticated with Spotify. Please login at /spotify/login' });
+  }
+
+  // Mood-to-keywords map
+  const moodKeywords = {
+    happy: 'feel good upbeat fun sunshine joy smile party cheerful celebration happy',
+    sad: 'sad heartbreak lonely crying broken missing you lost sorrow tears pain',
+    energetic: 'energetic hype workout dance power intense fast pump running boost',
+    relaxed: 'relaxed chill calm mellow smooth acoustic peaceful easy soft unwind',
+    focused: 'focused concentration study lo-fi instrumental ambient deep work thinking coding'
+  };
+
+  const keyword = moodKeywords[mood.toLowerCase()] || mood; // fallback to original mood word
+
+  try {
+    const searchData = await spotifyApi.searchTracks(keyword, { limit: 10, market: 'AU' });
+    const tracks = searchData.body.tracks.items;
+
+    if (!tracks.length) {
+      return res.json({ tracks: [] });
+    }
+
+    const results = tracks.map(track => ({
+      name: track.name,
+      artist: track.artists.map(a => a.name).join(', '),
+      album: track.album.name,
+      artwork: track.album.images?.[0]?.url || 'https://placehold.co/150x150?text=No+Art',
+      spotify_url: track.external_urls?.spotify || '#'
+    }));
+
+    res.json({ tracks: results });
+  } catch (err) {
+    console.error('Mood Search Error:', err);
+    res.status(500).json({ message: 'Failed to search by mood' });
+  }
+});
+
+
 module.exports = router;

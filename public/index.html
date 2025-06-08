@@ -98,37 +98,40 @@
         <p>Select a mood to get personalized music recommendations</p>
       </div>
       <div class="mood-grid">
-        <div class="mood-card glass-gradient" data-mood="happy">
-          <div class="mood-icon">
+        <button type="button" class="mood-card glass-gradient" data-mood="happy">
+          <span class="mood-icon">
             <i class="fas fa-grin-beam"></i>
-          </div>
-          <h3>Happy</h3>
-        </div>
-        <div class="mood-card glass-gradient" data-mood="sad">
-          <div class="mood-icon">
+          </span>
+          <span class="mood-title">Happy</span>
+        </button>
+        <button type="button" class="mood-card glass-gradient" data-mood="sad">
+          <span class="mood-icon">
             <i class="fas fa-sad-tear"></i>
-          </div>
-          <h3>Sad</h3>
-        </div>
-        <div class="mood-card glass-gradient" data-mood="energetic">
-          <div class="mood-icon">
+          </span>
+          <span class="mood-title">Sad</span>
+        </button>
+        <button type="button" class="mood-card glass-gradient" data-mood="energetic">
+          <span class="mood-icon">
             <i class="fas fa-bolt"></i>
-          </div>
-          <h3>Energetic</h3>
-        </div>
-        <div class="mood-card glass-gradient" data-mood="relaxed">
-          <div class="mood-icon">
+          </span>
+          <span class="mood-title">Energetic</span>
+        </button>
+        <button type="button" class="mood-card glass-gradient" data-mood="relaxed">
+          <span class="mood-icon">
             <i class="fas fa-couch"></i>
-          </div>
-          <h3>Relaxed</h3>
-        </div>
-        <div class="mood-card glass-gradient" data-mood="focused">
-          <div class="mood-icon">
+          </span>
+          <span class="mood-title">Relaxed</span>
+        </button>
+        <button type="button" class="mood-card glass-gradient" data-mood="focused">
+          <span class="mood-icon">
             <i class="fas fa-brain"></i>
-          </div>
-          <h3>Focused</h3>
-        </div>
+          </span>
+          <span class="mood-title">Focused</span>
+        </button>
       </div>
+
+      <!-- Results area for recommended songs -->
+      <div id="recommendation-results" class="search-results-container"></div>
     </div>
   </section>
 
@@ -171,6 +174,7 @@
 
   <script src="/javascripts/login-status.js"></script>
   <script src="/javascripts/search-form.js"></script>
+  <script src="/javascripts/mood-selector.js"></script>
 
 </body>
 

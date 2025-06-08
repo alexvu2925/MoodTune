@@ -128,6 +128,34 @@ LOCK TABLES `Playlists` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `SpotifyTracks`
+--
+
+DROP TABLE IF EXISTS `SpotifyTracks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SpotifyTracks` (
+  `spotify_track_id` varchar(50) NOT NULL,
+  `track_name` varchar(200) DEFAULT NULL,
+  `artist` varchar(200) DEFAULT NULL,
+  `album` varchar(200) DEFAULT NULL,
+  `valence` float DEFAULT NULL,
+  `energy` float DEFAULT NULL,
+  `danceability` float DEFAULT NULL,
+  PRIMARY KEY (`spotify_track_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `SpotifyTracks`
+--
+
+LOCK TABLES `SpotifyTracks` WRITE;
+/*!40000 ALTER TABLE `SpotifyTracks` DISABLE KEYS */;
+/*!40000 ALTER TABLE `SpotifyTracks` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `Tracks`
 --
 
@@ -138,15 +166,11 @@ CREATE TABLE `Tracks` (
   `track_id` char(36) NOT NULL,
   `playlist_id` char(36) DEFAULT NULL,
   `spotify_track_id` varchar(50) DEFAULT NULL,
-  `track_name` varchar(200) DEFAULT NULL,
-  `artist` varchar(200) DEFAULT NULL,
-  `album` varchar(200) DEFAULT NULL,
-  `valence` float DEFAULT NULL,
-  `energy` float DEFAULT NULL,
-  `danceability` float DEFAULT NULL,
   PRIMARY KEY (`track_id`),
   KEY `playlist_id` (`playlist_id`),
-  CONSTRAINT `Tracks_ibfk_1` FOREIGN KEY (`playlist_id`) REFERENCES `Playlists` (`playlist_id`) ON DELETE CASCADE
+  KEY `spotify_track_id` (`spotify_track_id`),
+  CONSTRAINT `Tracks_ibfk_1` FOREIGN KEY (`playlist_id`) REFERENCES `Playlists` (`playlist_id`),
+  CONSTRAINT `Tracks_ibfk_2` FOREIGN KEY (`spotify_track_id`) REFERENCES `SpotifyTracks` (`spotify_track_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -185,7 +209,7 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `Users` WRITE;
 /*!40000 ALTER TABLE `Users` DISABLE KEYS */;
-INSERT INTO `Users` VALUES ('e24fe9b6-e959-41cf-823d-0c3f902ddbd4','admin','admin@moodtune.com.au','$2b$10$bQM4y7QJBXWMeO2ZGoWv/eSY9jdf28dWeZLiHB1P7e8TYRubUuvye',NULL,'2025-05-16 06:00:36');
+INSERT INTO `Users` VALUES ('088eb93b-8cc3-4b8f-939f-0637b2110cb7','alex','alex@moodtune.com.au','$2b$10$7qSd3wXTjty7iQ9MEWu.w.9yszprXfKcGN6hk8fEgMq5YPoigXTYy',NULL,'2025-05-17 23:53:34'),('7b7906d1-4733-4404-9ec5-f397d8ea4fd4','admin2','admin@gmail.com','$2b$10$vU.QpLa8AoSXQTOhNbrOJ.dhghp0.Y3wybdUvpU.AyUUXKIJNM05e',NULL,'2025-05-18 00:03:54'),('bac9cfa3-b91d-4e01-ad93-ccb2f42573ff','admin3','admin2@gmail.com','$2b$10$00A3RG8P2bEgusGxU8XG5OKAWwoXd/8EnsUG2CEmxMS0Hv2KioiQC',NULL,'2025-05-18 00:26:01'),('e24fe9b6-e959-41cf-823d-0c3f902ddbd4','admin','admin@moodtune.com.au','$2b$10$bQM4y7QJBXWMeO2ZGoWv/eSY9jdf28dWeZLiHB1P7e8TYRubUuvye',NULL,'2025-05-16 06:00:36');
 /*!40000 ALTER TABLE `Users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -198,4 +222,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-05-16  6:58:58
+-- Dump completed on 2025-06-08  2:04:34
