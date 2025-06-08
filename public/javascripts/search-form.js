@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tracks.forEach(track => {
       const resultItem = document.createElement('div');
       resultItem.classList.add('search-result-item', 'glass-gradient');
+      resultItem.dataset.songId = track.id; // Add song id for JS
 
       resultItem.innerHTML = `
         <img src="${track.artwork}" alt="Album art for ${track.name}" class="result-artwork">
@@ -76,6 +77,20 @@ document.addEventListener('DOMContentLoaded', () => {
             <i class="fab fa-spotify"></i> Listen on Spotify
           </a>
         </div>
+        <div class="song-ratings-container">
+        <div class="song-rating">
+          <button class="song-rating-button like-btn" data-song-id="${track.id}" aria-label="Like">
+            <i class="fas fa-thumbs-up"></i>
+          </button>
+          <span class="song-rating-count like-count">0</span>
+        </div>
+        <div class="song-rating">
+          <button class="song-rating-button dislike-btn" data-song-id="${track.id}" aria-label="Dislike">
+            <i class="fas fa-thumbs-down"></i>
+          </button>
+          <span class="song-rating-count dislike-count">0</span>
+        </div>
+      </div>
       `;
 
       searchResultsArea.appendChild(resultItem);

@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const spotifyApi = require('../spotify-api');
+const db = require('./db');
 
 // Route handler for the login endpoint
 router.get('/login', (req, res) => {
@@ -139,6 +140,43 @@ router.get('/recommendations', async (req, res) => {
     console.error('Mood Search Error:', err);
     res.status(500).json({ message: 'Failed to search by mood' });
   }
+});
+
+// Like a song
+router.post('/:id/like', (req, res) => {
+  const songId = req.params.id;
+  const userId = req.user ? req.user.user_id : null; // adjust based on your auth
+  if (!userId) return res.status(401).json({ error: 'Not authenticated' });
+
+  // Insert or update feedback
+  db.query(
+    `INSERT INTO Feedbacks (user_id, spotify_track_id, thumbs_up)
+     VALUES (?, ?, 1)
+     ON DUPLICATE KEY UPDATE thumbs_up=1`,
+    [userId, songId],
+    (err) => {
+      if (err) return res.status(500).json({ error: 'DB error' });
+      res.json({ success: true });
+    }
+  );
+});
+
+// Dislike a song
+router.post('/:id/dislike', (req, res) => {
+  const songId = req.params.id;
+  const userId = req.user ? req.user.user_id : null;
+  if (!userId) return res.status(401).json({ error: 'Not authenticated' });
+
+  db.query(
+    `INSERT INTO Feedbacks (user_id, spotify_track_id, thumbs_up)
+     VALUES (?, ?, 0)
+     ON DUPLICATE KEY UPDATE thumbs_up=0`,
+    [userId, songId],
+    (err) => {
+      if (err) return res.status(500).json({ error: 'DB error' });
+      res.json({ success: true });
+    }
+  );
 });
 
 
