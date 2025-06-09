@@ -3,9 +3,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!resultsArea) return;
 
   resultsArea.addEventListener('click', async (e) => {
+    console.log('resultsArea clicked', e.target);
     const likeBtn = e.target.closest('.like-btn');
     const dislikeBtn = e.target.closest('.dislike-btn');
     if (!likeBtn && !dislikeBtn) return;
+
+    console.log('Like/Dislike button clicked!');
 
     const card = e.target.closest('.song-card, .search-result-item');
     if (!card) return;
@@ -28,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dislikeButton.classList.contains('selected')) {
         dislikeCount.textContent = Math.max(0, Number(dislikeCount.textContent) - 1);
       }
-      await fetch(`/songs/${songId}/like`, { method: 'POST' });
+      await fetch(`/spotify/${songId}/like`, { method: 'POST' });
     }
 
     if (dislikeBtn) {
@@ -39,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (likeButton.classList.contains('selected')) {
         likeCount.textContent = Math.max(0, Number(likeCount.textContent) - 1);
       }
-      await fetch(`/songs/${songId}/dislike`, { method: 'POST' });
+      await fetch(`/spotify/${songId}/dislike`, { method: 'POST' });
     }
   });
 });
