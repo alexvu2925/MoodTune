@@ -1,48 +1,40 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const resultsArea = document.getElementById('search-results-area');
-  if (!resultsArea) return;
-
-  resultsArea.addEventListener('click', async (e) => {
-    console.log('resultsArea clicked', e.target);
-    const likeBtn = e.target.closest('.like-btn');
-    const dislikeBtn = e.target.closest('.dislike-btn');
-    if (!likeBtn && !dislikeBtn) return;
-
-    console.log('Like/Dislike button clicked!');
-
-    const card = e.target.closest('.song-card, .search-result-item');
-    if (!card) return;
+  // Select all song cards (posts)
+  document.querySelectorAll('.song-card, .search-result-item').forEach((card) => {
     const { songId } = card.dataset;
-    const likeButton = card.querySelector('.like-btn');
-    const dislikeButton = card.querySelector('.dislike-btn');
-    const likeCount = card.querySelector('.like-count');
-    const dislikeCount = card.querySelector('.dislike-count');
+    const ratings = card.querySelectorAll('.song-rating');
+    const likeRating = ratings[0];
 
-    function resetSelection() {
-      likeButton.classList.remove('selected');
-      dislikeButton.classList.remove('selected');
-    }
+    ratings.forEach((rating) => {
+      const button = rating.querySelector('.song-rating-button');
+      const count = rating.querySelector('.song-rating-count');
 
-    if (likeBtn) {
-      if (likeButton.classList.contains('selected')) return;
-      resetSelection();
-      likeButton.classList.add('selected');
-      likeCount.textContent = Number(likeCount.textContent) + 1;
-      if (dislikeButton.classList.contains('selected')) {
-        dislikeCount.textContent = Math.max(0, Number(dislikeCount.textContent) - 1);
-      }
-      await fetch(`/spotify/${songId}/like`, { method: 'POST' });
-    }
+      button.addEventListener('click', async () => {
+        if (rating.classList.contains('song-rating-selected')) {
+          return;
+        }
 
-    if (dislikeBtn) {
-      if (dislikeButton.classList.contains('selected')) return;
-      resetSelection();
-      dislikeButton.classList.add('selected');
-      dislikeCount.textContent = Number(dislikeCount.textContent) + 1;
-      if (likeButton.classList.contains('selected')) {
-        likeCount.textContent = Math.max(0, Number(likeCount.textContent) - 1);
-      }
-      await fetch(`/spotify/${songId}/dislike`, { method: 'POST' });
-    }
+        // Increase this rating's count
+        count.textContent = Number(count.textContent) + 1;
+
+        // Deselect and decrement the other rating if selected
+        ratings.forEach((otherRating) => {
+          if (otherRating !== rating && otherRating.classList.contains('song-rating-selected')) {
+            const otherCount = otherRating.querySelector('.song-rating-count');
+            otherCount.textContent = Math.max(0, Number(otherCount.textContent) - 1);
+            otherRating.classList.remove('song-rating-selected');
+          }
+        });
+
+        // Select this rating
+        rating.classList.add('song-rating-selected');
+
+        // Determine like or dislike
+        const likeOrDislike = likeRating === rating ? 'like' : 'dislike';
+        const response = await fetch(`/spotify/${songId}/${likeOrDislike}`, { method: 'POST' });
+        const body = await response.json();
+        // Optionally handle response
+      });
+    });
   });
 });
