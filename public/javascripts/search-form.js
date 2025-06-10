@@ -82,13 +82,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <button class="song-rating-button like-btn" data-song-id="${track.id}" aria-label="Like">
             <i class="fas fa-thumbs-up"></i>
           </button>
-          <span class="song-rating-count like-count">0</span>
         </div>
         <div class="song-rating">
           <button class="song-rating-button dislike-btn" data-song-id="${track.id}" aria-label="Dislike">
             <i class="fas fa-thumbs-down"></i>
           </button>
-          <span class="song-rating-count dislike-count">0</span>
         </div>
       </div>
       `;
