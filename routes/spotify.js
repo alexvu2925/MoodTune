@@ -120,7 +120,7 @@ router.get('/recommendations', async (req, res) => {
   const keyword = moodKeywords[mood.toLowerCase()] || mood; // fallback to original mood word
 
   try {
-    const searchData = await spotifyApi.searchTracks(keyword, { limit: 10, market: 'AU' });
+    const searchData = await spotifyApi.searchTracks(keyword, { limit: 12, market: 'AU' });
     const tracks = searchData.body.tracks.items;
 
     if (!tracks.length) {
