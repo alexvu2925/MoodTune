@@ -7,21 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ratings.forEach((rating) => {
       const button = rating.querySelector('.song-rating-button');
-      const count = rating.querySelector('.song-rating-count');
-
       button.addEventListener('click', async () => {
         if (rating.classList.contains('song-rating-selected')) {
           return;
         }
 
-        // Increase this rating's count
-        count.textContent = Number(count.textContent) + 1;
-
         // Deselect and decrement the other rating if selected
         ratings.forEach((otherRating) => {
           if (otherRating !== rating && otherRating.classList.contains('song-rating-selected')) {
-            const otherCount = otherRating.querySelector('.song-rating-count');
-            otherCount.textContent = Math.max(0, Number(otherCount.textContent) - 1);
             otherRating.classList.remove('song-rating-selected');
           }
         });
