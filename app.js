@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var dotenv = require('dotenv');
 
+var adminRouter = require('./routes/admin');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var spotifyRouter = require('./routes/spotify');
@@ -21,6 +22,7 @@ dotenv.config();
   });
 
 // Middleware
+app.use('/admin', adminRouter);
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -29,12 +31,7 @@ app.use(require('express-flash')());
 app.use(require('express-session')({
   secret: process.env.SESSION_SECRET || 'your-secret-key',
   resave: false,
-  saveUninitialized: false,
-  cookie: {
-    secure: process.env.NODE_ENV === 'production', // set true for HTTPS
-    httpOnly: true,
-    sameSite: 'lax'
-  }
+  saveUninitialized: false
 }));
 const flash = require('connect-flash');
 app.use(flash());
@@ -47,9 +44,6 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/spotify', spotifyRouter);
 
-app.use(express.static(path.join(__dirname, 'public'), {
-  maxAge: '7d', // Cache for 7 days
-  etag: true
-}));
+app.use(express.static(path.join(__dirname, 'public')));
 
 module.exports = app;
