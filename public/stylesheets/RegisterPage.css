@@ -182,33 +182,158 @@ body {
 }
 
 /* Responsive Adjustments */
-@media (max-width: 520px) {
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
   .register-box {
-    padding: 30px 25px;
-    margin: 20px; /* Add some margin on very small screens */
+    padding: 35px 30px;
+    margin: 10px;
+    max-width: 100%;
   }
+
   .register-title {
-    font-size: 24px;
+    font-size: 26px;
   }
+
   .register-subtitle {
     font-size: 14px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
   }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
   .form-group input[type="email"],
   .form-group input[type="text"],
-  .form-group input[type="password"] {
-    padding: 10px 12px;
-    font-size: 14px;
+  .form-group input[type="password"],
+  .form-group input[type="date"],
+  .form-group input[type="file"] {
+    padding: 12px 14px;
+    font-size: 15px;
   }
+
   .password-wrapper input[type="password"],
   .password-wrapper input[type="text"] {
-    padding-right: 40px;
+    padding-right: 42px;
   }
+
+  .password-toggle-btn {
+    width: 38px;
+  }
+
+  .register-button {
+    padding: 13px;
+    font-size: 15px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 10px;
+  }
+
+  .register-box {
+    padding: 25px 20px;
+    margin: 5px;
+    border-radius: 6px;
+  }
+
+  .register-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .register-subtitle {
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .form-group input[type="email"],
+  .form-group input[type="text"],
+  .form-group input[type="password"],
+  .form-group input[type="date"],
+  .form-group input[type="file"] {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+
+  .password-wrapper input[type="password"],
+  .password-wrapper input[type="text"] {
+    padding-right: 38px;
+  }
+
   .password-toggle-btn {
     width: 35px;
   }
+
+  .password-toggle-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .register-button {
-    padding: 12px;
-    font-size: 15px;
+    padding: 11px;
+    font-size: 14px;
+    border-radius: 5px;
+    margin-top: 12px;
+    margin-bottom: 18px;
+  }
+
+  .login-link {
+    font-size: 13px;
+  }
+
+  #error-message {
+    padding: 8px 12px;
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .error-message {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .register-box {
+    padding: 20px 15px;
+  }
+
+  .register-title {
+    font-size: 20px;
+  }
+
+  .form-group input[type="email"],
+  .form-group input[type="text"],
+  .form-group input[type="password"],
+  .form-group input[type="date"],
+  .form-group input[type="file"] {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .register-button {
+    padding: 10px;
+    font-size: 13px;
   }
 }
