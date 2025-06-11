@@ -3,17 +3,31 @@
 :root {
     --primary-color: #7c4dff;
     --primary-dark: #3f1dcb;
+    --error-color: #ff5252;
+
+    /* Light Theme */
+    --background-color-light: #f4f7f9;
+    --surface-color-light: #ffffff;
+    --text-primary-light: #2d3748;
+    --text-secondary-light: #718096;
+    --glass-background-light: rgba(255, 255, 255, 0.8);
+    --glass-border-light: rgba(0, 0, 0, 0.1);
+
+    /* Dark Theme */
+    --background-color-dark: #121212;
+    --surface-color-dark: #1e1e1e;
+    --text-primary-dark: #ffffff;
+    --text-secondary-dark: rgba(255, 255, 255, 0.7);
+    --glass-background-dark: rgba(30, 30, 30, 0.7);
+    --glass-border-dark: rgba(255, 255, 255, 0.1);
+
     --background-color: #121212;
     --surface-color: #1e1e1e;
-    --card-color: #2a2a2a;
     --text-primary: #ffffff;
     --text-secondary: rgba(255, 255, 255, 0.7);
     --text-tertiary: rgba(255, 255, 255, 0.5);
-    --error-color: #ff5252;
     --border-radius-md: 12px;
     --border-radius-lg: 20px;
-    --glass-background: rgba(255, 255, 255, 0.08);
-    --glass-border: rgba(255, 255, 255, 0.1);
     --glass-blur: 15px;
     --space-sm: 8px;
     --space-md: 16px;
@@ -25,10 +39,16 @@
 body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
-    color: var(--text-primary);
-    background-color: var(--background-color);
     margin: 0;
     padding-top: 80px;
+    background-color: var(--background-color-light);
+    color: var(--text-primary-light);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dark-theme body {
+    background-color: var(--background-color-dark);
+    color: var(--text-primary-dark);
 }
 
 .container {
@@ -44,10 +64,15 @@ body {
     left: 0;
     width: 100%;
     z-index: 100;
-    background: var(--glass-background);
+    background: var(--glass-background-light);
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
-    border-bottom: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border-light);
+}
+
+.dark-theme .header-glass {
+    background: var(--glass-background-dark);
+    border-bottom: 1px solid var(--glass-border-dark);
 }
 
 .header-glass .container {
@@ -60,7 +85,11 @@ body {
 .title h1 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--text-primary-light);
+}
+
+.dark-theme .title h1 {
+    color: var(--text-primary-dark);
 }
 
 nav {
@@ -79,13 +108,22 @@ nav {
 
 .nav-links a {
     text-decoration: none;
-    color: var(--text-secondary);
+    color: var(--text-secondary-light);
     font-weight: 500;
     transition: all 0.3s ease;
 }
 
+.dark-theme .nav-links a {
+    color: var(--text-primary-dark);
+}
+
 .nav-links a:hover,
 .nav-links a.active {
+    color: var(--primary-color);
+}
+
+.dark-theme .nav-links a:hover,
+.dark-theme .nav-links a.active {
     color: var(--primary-color);
 }
 
@@ -125,14 +163,22 @@ main {
 .section-header h2 {
     font-size: 2.5rem;
     margin-bottom: var(--space-md);
-    color: var(--text-primary);
+    color: var(--text-primary-light);
+}
+
+.dark-theme .section-header h2 {
+    color: var(--text-primary-dark);
 }
 
 .section-header p {
     font-size: 1.25rem;
-    color: var(--text-secondary);
+    color: var(--text-secondary-light);
     max-width: 700px;
     margin: 0 auto;
+}
+
+.dark-theme .section-header p {
+    color: var(--text-secondary-dark);
 }
 
 .toolbar {
@@ -141,10 +187,14 @@ main {
 }
 
 .user-list-container {
-    background-color: var(--surface-color);
+    background-color: var(--surface-color-light);
     border-radius: var(--border-radius-lg);
     padding: var(--space-xl);
     overflow-x: auto;
+}
+
+.dark-theme .user-list-container {
+    background-color: var(--surface-color-dark);
 }
 
 #user-table {
@@ -156,12 +206,20 @@ main {
 #user-table td {
     padding: var(--space-md);
     text-align: left;
-    border-bottom: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border-light);
+}
+
+.dark-theme #user-table th,
+.dark-theme #user-table td {
+    border-bottom-color: var(--glass-border-dark);
 }
 
 #user-table th {
-    color: var(--text-secondary);
-    font-weight: 600;
+    color: var(--text-secondary-light);
+}
+
+.dark-theme #user-table th {
+    color: var(--text-secondary-dark);
 }
 
 #user-table tbody tr:last-child td {
@@ -208,14 +266,19 @@ main {
 }
 
 .modal-content {
-    background-color: var(--card-color);
+    background-color: var(--surface-color-light);
     margin: auto;
     padding: var(--space-xl);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--glass-border-light);
     border-radius: var(--border-radius-lg);
     width: 90%;
     max-width: 500px;
     position: relative;
+}
+
+.dark-theme .modal-content {
+    background-color: var(--surface-color-dark);
+    border-color: var(--glass-border-dark);
 }
 
 .close-btn {
@@ -228,9 +291,18 @@ main {
     cursor: pointer;
 }
 
+.dark-theme .close-btn {
+    color: var(--text-primary-dark);
+}
+
 .close-btn:hover,
 .close-btn:focus {
-    color: var(--text-primary);
+    color: var(--text-primary-light);
+}
+
+.dark-theme .close-btn:hover,
+.dark-theme .close-btn:focus {
+    color: var(--text-primary-dark);
 }
 
 .form-group {
@@ -240,17 +312,27 @@ main {
 .form-group label {
     display: block;
     margin-bottom: var(--space-sm);
-    color: var(--text-secondary);
+    color: var(--text-secondary-light);
+}
+
+.dark-theme .form-group label {
+    color: var(--text-primary-dark);
 }
 
 .form-group input {
     width: 100%;
     padding: var(--space-md);
     border-radius: var(--border-radius-md);
-    border: 1px solid var(--glass-border);
-    background-color: var(--surface-color);
-    color: var(--text-primary);
+    border: 1px solid var(--glass-border-light);
+    background-color: var(--surface-color-light);
+    color: var(--text-primary-light);
     font-size: 1rem;
+}
+
+.dark-theme .form-group input {
+    background-color: var(--surface-color-dark);
+    border-color: var(--glass-border-dark);
+    color: var(--text-primary-dark);
 }
 
 .form-group small {
@@ -266,12 +348,106 @@ main {
 }
 
 footer {
-    padding: var(--space-2xl) 0;
-    margin-top: var(--space-2xl);
-    border-top: 1px solid var(--glass-border);
+    padding: var(--space-xl) 0;
+    text-align: center;
+    color: var(--text-secondary-light);
 }
 
 .footer-bottom {
-    text-align: center;
-    color: var(--text-tertiary);
+    border-top: 1px solid var(--glass-border-light);
+    padding-top: var(--space-xl);
+}
+
+/* Theme Switcher Styles */
+.theme-switcher {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 101;
+}
+
+#theme-toggle-btn {
+  background: none;
+  border: 1px solid var(--glass-border-light);
+  color: var(--text-secondary-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-theme #theme-toggle-btn {
+    border-color: var(--glass-border-dark);
+    color: var(--text-secondary-dark);
+}
+
+#theme-toggle-btn .fa-sun { display: none; }
+#theme-toggle-btn .fa-moon { display: block; }
+
+.dark-theme #theme-toggle-btn .fa-sun { display: block; }
+.dark-theme #theme-toggle-btn .fa-moon { display: none; }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .header-glass .container, .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    .title h1 {
+        margin-bottom: var(--space-md);
+    }
+
+    #user-table th,
+    #user-table td {
+        padding: var(--space-sm);
+        font-size: 0.9rem;
+    }
+
+    .actions-cell {
+        flex-direction: column;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #user-table {
+        display: block;
+    }
+
+    #user-table thead {
+        display: none;
+    }
+
+    #user-table tbody, #user-table tr, #user-table td {
+        display: block;
+        width: 100%;
+    }
+
+    #user-table tr {
+        margin-bottom: var(--space-lg);
+    }
+
+    #user-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+
+    #user-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: 15px;
+        font-weight: bold;
+        text-align: left;
+    }
 }

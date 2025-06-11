@@ -10,6 +10,65 @@ body {
   background-color: #f0f2f5; /* Light grey background for the page */
   margin: 0;
   padding: 20px; /* Add some padding for smaller screens */
+  color: var(--text-primary-light);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+:root {
+    --primary-color: #4f46e5;
+    --background-color-light: #f0f2f5;
+    --background-color-dark: #121212;
+    --surface-color-light: #ffffff;
+    --surface-color-dark: #1e1e1e;
+    --text-primary-light: #1e293b;
+    --text-primary-dark: #ffffff;
+    --text-secondary-light: #64748b;
+    --text-secondary-dark: rgba(255, 255, 255, 0.7);
+}
+
+body {
+    background-color: var(--background-color-light);
+}
+
+.dark-theme body {
+    background-color: var(--background-color-dark);
+    color: var(--text-primary-dark);
+}
+
+.dark-theme .login-container {
+    background-color: var(--surface-color-dark);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.dark-theme .login-form-section {
+    background-color: var(--surface-color-dark);
+}
+
+.dark-theme .login-form-section h2 {
+    color: var(--text-primary-dark);
+}
+
+.dark-theme .login-form-section .subtitle {
+    color: var(--text-secondary-dark);
+}
+
+.dark-theme .form-group input[type="email"],
+.dark-theme .form-group input[type="password"] {
+    color: var(--text-primary-dark);
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark-theme .form-group input[type="email"]:focus,
+.dark-theme .form-group input[type="password"]:focus {
+    border-bottom-color: var(--primary-color);
+}
+
+.dark-theme .form-group .input-icon {
+    color: var(--text-secondary-dark);
+}
+
+.dark-theme .remember-me {
+    color: var(--text-secondary-dark);
 }
 
 /* Main Login Container */
@@ -243,3 +302,34 @@ body {
     margin-top: 10px; /* Add space if stacked */
   }
 }
+
+/* Theme Switcher Styles */
+.theme-switcher {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+#theme-toggle-btn {
+  background: none;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-theme #theme-toggle-btn {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#theme-toggle-btn .fa-sun { display: none; }
+#theme-toggle-btn .fa-moon { display: block; }
+
+.dark-theme #theme-toggle-btn .fa-sun { display: block; }
+.dark-theme #theme-toggle-btn .fa-moon { display: none; }

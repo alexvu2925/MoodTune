@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   tracks.forEach(track => {
     const resultItem = document.createElement('div');
     resultItem.classList.add('search-result-item', 'glass-gradient');
+    resultItem.dataset.songId = track.id || `${track.name}-${track.artist}`.replace(/\s/g, '-').toLowerCase(); // Generate ID for mood results
 
     resultItem.innerHTML = `
       <img src="${track.artwork}" alt="Album art for ${track.name}" class="result-artwork">
@@ -55,6 +56,18 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="${track.spotify_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary result-spotify-link">
           <i class="fab fa-spotify"></i> Listen on Spotify
         </a>
+      </div>
+      <div class="song-ratings-container">
+        <div class="song-rating">
+          <button class="song-rating-button like-btn" data-song-id="${track.id || `${track.name}-${track.artist}`.replace(/\s/g, '-').toLowerCase()}" aria-label="Like">
+            <i class="fas fa-thumbs-up"></i>
+          </button>
+        </div>
+        <div class="song-rating">
+          <button class="song-rating-button dislike-btn" data-song-id="${track.id || `${track.name}-${track.artist}`.replace(/\s/g, '-').toLowerCase()}" aria-label="Dislike">
+            <i class="fas fa-thumbs-down"></i>
+          </button>
+        </div>
       </div>
     `;
 
