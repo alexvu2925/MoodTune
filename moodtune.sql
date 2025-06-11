@@ -212,7 +212,7 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `Users` WRITE;
 /*!40000 ALTER TABLE `Users` DISABLE KEYS */;
-INSERT INTO `Users` VALUES ('3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','ADMIN MOODTUNE','admin@moodtune.com.au','$2b$10$To0Zkngq6ahwwZUfZAzvQ.oI2X9pie5MIgfJ5SJN.1lsxEX9QpDrS','2025-06-11 05:02:58','2000-01-01','University of Adelaide','/uploads/avatars/1749618178176-avatar.png',1);
+INSERT INTO `Users` VALUES ('3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','ADMIN MOODTUNE','admin@moodtune.com.au','$2b$10$To0Zkngq6ahwwZUfZAzvQ.oI2X9pie5MIgfJ5SJN.1lsxEX9QpDrS','2025-06-11 05:02:58','2000-01-01','University of Adelaide','/uploads/avatars/1749618178176-avatar.png',1),('8b23ae53-3b3a-46f2-a78d-604b98474b2e','Alex Vu','alex@moodtune.com.au','$2b$10$j4gxrWkz4Bewdkz9M43d7eqmfwtTdjlPbBAsSEgmruYJkbdc5lZi.','2025-06-11 05:57:08','2005-09-02','Adelaide, SA','/uploads/avatars/1749621428116-avatar.webp',0);
 /*!40000 ALTER TABLE `Users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -225,4 +225,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-11  5:07:35
+-- Dump completed on 2025-06-11  5:57:56
