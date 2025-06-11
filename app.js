@@ -1,49 +1,59 @@
 const session = require('express-session');
-var express = require('express');
-var path = require('path');
-var cookieParser = require('cookie-parser');
-var logger = require('morgan');
-var dotenv = require('dotenv');
+const express = require('express');
+const path = require('path');
+const cookieParser = require('cookie-parser');
+const logger = require('morgan');
+const dotenv = require('dotenv');
+const helmet = require('helmet');
 
-var adminRouter = require('./routes/admin');
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
-var spotifyRouter = require('./routes/spotify');
+// Routers
+const adminRouter = require('./routes/admin');
+const indexRouter = require('./routes/index');
+const usersRouter = require('./routes/users');
+const spotifyRouter = require('./routes/spotify');
 
-var app = express();
+const app = express();
 
-// Load environment variables if not in production
+// Load environment variables
 dotenv.config();
-  console.log('Loaded Environment Variables:', {
-    CLIENT_ID: process.env.CLIENT_ID,
-    CLIENT_SECRET: process.env.CLIENT_SECRET,
-    REDIRECT_URL: process.env.REDIRECT_URL,
-    SESSION_SECRET: process.env.SESSION_SECRET
-  });
 
-// Middleware
-app.use('/admin', adminRouter);
+// --- Middleware Setup ---
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-app.use(require('express-flash')());
-app.use(require('express-session')({
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Security and Session Middleware (Order is important)
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "https://cdnjs.cloudflare.com"],
+      styleSrc: ["'self'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "'unsafe-inline'"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      imgSrc: ["'self'", "data:"],
+      connectSrc: ["'self'"],
+    },
+  })
+);
+
+app.use(session({
   secret: process.env.SESSION_SECRET || 'your-secret-key',
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
 }));
-const flash = require('connect-flash');
-app.use(flash());
+
+app.use(require('express-flash')());
 app.use(require('passport').initialize());
 app.use(require('passport').session());
 app.use(require('method-override')('_method'));
 
-// Mount routes
+// --- Mount Routers ---
+// This must come AFTER the middleware setup
+app.use('/admin', adminRouter);
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/spotify', spotifyRouter);
-
-app.use(express.static(path.join(__dirname, 'public')));
 
 module.exports = app;

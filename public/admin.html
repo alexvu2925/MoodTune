@@ -34,6 +34,9 @@
                 <h2>User Management</h2>
                 <p>View and manage all registered user accounts.</p>
             </div>
+            <div class="toolbar">
+                <button id="add-user-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add New User</button>
+            </div>
             <div class="user-list-container">
                 <table id="user-table">
                     <thead>
@@ -52,6 +55,33 @@
             </div>
         </section>
     </main>
+
+    <!-- Modal for Add/Edit User -->
+    <div id="user-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Add New User</h2>
+            <form id="user-form">
+                <input type="hidden" id="user-id" name="userId">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group" id="password-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password">
+                    <small>Leave blank if you don't want to change it.</small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <footer>
         <div class="container">

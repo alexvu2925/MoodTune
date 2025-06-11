@@ -1,51 +1,68 @@
-// This script runs when the homepage (index.html) is loaded.
-document.addEventListener('DOMContentLoaded', () => {
-  // Get references to the authentication button containers in the header.
-  const loggedOutButtons = document.querySelector('.auth-buttons.logged-out');
-  const loggedInButtons = document.querySelector('.auth-buttons.logged-in');
+document.addEventListener('DOMContentLoaded', async () => {
+    const loggedOutButtons = document.querySelector('.auth-buttons.logged-out');
+    const loggedInButtons = document.querySelector('.auth-buttons.logged-in');
+    const profileBtn = document.getElementById('profile-btn');
 
-  // Function to display the UI for a logged-in user.
-  function showLoggedInView() {
-    if (loggedOutButtons) {
-      loggedOutButtons.style.display = 'none'; // Hide "Login" and "Register" buttons.
+    // Hide both button groups by default to prevent flashing content
+    if (loggedOutButtons) loggedOutButtons.style.display = 'none';
+    if (loggedInButtons) loggedInButtons.style.display = 'none';
+
+    try {
+        console.log('Fetching authentication status...');
+
+        // ** THE FIX IS HERE **
+        // We are adding `credentials: 'include'` to ensure the session cookie is sent with the request.
+        // This is crucial for cross-browser compatibility, especially with Safari.
+        const response = await fetch('/users/status', {
+            credentials: 'include'
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch auth status: ${response.statusText}`);
+        }
+
+        const authStatus = await response.json();
+        console.log('Auth status received:', authStatus);
+
+        if (authStatus.loggedIn && authStatus.user) {
+            // --- USER IS LOGGED IN ---
+            console.log('User is logged in:', authStatus.user.email);
+            if (loggedInButtons) loggedInButtons.style.display = 'flex';
+
+            // Check if the logged-in user is the administrator
+            if (authStatus.user.email === 'admin@moodtune.com.au') {
+                console.log('User is an admin. Updating button.');
+                if (profileBtn) {
+                    profileBtn.textContent = 'Admin Panel';
+                    profileBtn.href = '/admin';
+                }
+            } else {
+                // This is a regular user
+                 console.log('User is a regular user.');
+                 if (profileBtn) {
+                    profileBtn.textContent = 'Profile';
+                    profileBtn.href = '#'; // You can change this to '/profile' later
+                 }
+            }
+        } else {
+            // --- USER IS NOT LOGGED IN ---
+            console.log('User is not logged in.');
+            if (loggedOutButtons) loggedOutButtons.style.display = 'flex';
+        }
+    } catch (error) {
+        console.error('Error fetching auth status:', error);
+        // If an error occurs, default to showing the logged-out view
+        if (loggedOutButtons) loggedOutButtons.style.display = 'flex';
     }
-    if (loggedInButtons) {
-      loggedInButtons.style.display = 'flex'; // Show "Profile" and "Logout" buttons.
-      // 'flex' is used because .auth-buttons is styled with display: flex.
+
+    // Hamburger menu toggle logic
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
     }
-  }
-
-  function showLoggedOutView() {
-    if (loggedOutButtons) {
-      loggedOutButtons.style.display = 'flex'; // Show "Login" and "Register" buttons.
-    }
-    if (loggedInButtons) {
-      loggedInButtons.style.display = 'none'; // Hide "Profile" and "Logout" buttons.
-    }
-  }
-  showLoggedInView();
-
-  // Event listener for the logout form (optional, for client-side interactions before submit).
-  const logoutForm = document.querySelector('.logout-form-wrapper');
-  if (logoutForm) {
-    logoutForm.addEventListener('submit', function (event) {
-      // This is where you could add a client-side confirmation dialog (e.g., "Are you sure you want to logout?").
-      // For now, it will just proceed with the form submission.
-      // The form POSTs to `/users/logout?_method=DELETE`, and your backend will handle the session invalidation
-      // and redirect the user (e.g., to the login page).
-      console.log('Logout form submitted. Server will handle session and redirect.');
-    });
-  }
-
-  // Hamburger menu toggle (if you have one and it needs JS)
-  const hamburger = document.querySelector('.hamburger');
-  const navLinks = document.querySelector('.nav-links'); // Assuming your mobile nav links container has this class
-  // const mobileAuthButtons = document.querySelector('.nav-actions .auth-buttons'); // If auth buttons are also in mobile menu
-
-  if (hamburger && navLinks) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
-  }
 });
