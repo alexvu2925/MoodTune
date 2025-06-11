@@ -5,39 +5,35 @@ const passport = require('passport');
 const db = require('./db');
 const { v4: uuidv4 } = require('uuid');
 const { body, validationResult } = require('express-validator');
+const multer = require('multer');
+const path = require('path');
 
-
-// In-memory user storage (replace with database in production)
-// const users = [];
-
-// Middleware to check if user is authenticated
-function checkAuthenticated(req, res, next) {
-  if (req.isAuthenticated()) {
-    return next();
+// Multer setup for avatar uploads
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'public/uploads/avatars/');
+  },
+  filename: function (req, file, cb) {
+    const ext = path.extname(file.originalname);
+    cb(null, `${Date.now()}-${file.fieldname}${ext}`);
   }
+});
+const upload = multer({ storage: storage });
+
+// Middleware to check authentication
+function checkAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) return next();
   res.redirect('/users/login');
 }
 
-// Middleware to check if user is not authenticated
 function checkNotAuthenticated(req, res, next) {
-  if (req.isAuthenticated()) {
-    return res.redirect('/');
-  }
+  if (req.isAuthenticated()) return res.redirect('/');
   next();
 }
 
-// Initialize passport with user lookup functions
+// Initialize passport
 const initializePassport = require('../passport-config');
 initializePassport(passport);
-
-/* GET users listing */
-//router.get('/', (req, res) => {
-  //res.json(users);
-//});
-
-router.get('/', (req, res) => {
-  res.send('User endpoint active.');
-});
 
 /* GET register page */
 router.get('/register', checkNotAuthenticated, (req, res) => {
@@ -46,14 +42,18 @@ router.get('/register', checkNotAuthenticated, (req, res) => {
   res.redirect(`/RegisterPage.html${errorParam}`);
 });
 
-/* POST to register a new user */
+/* POST register */
 router.post(
   '/register',
+  upload.single('avatar'),
   checkNotAuthenticated,
   [
     body('username').trim().escape(),
     body('email').isEmail().normalizeEmail(),
-    body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters')
+    body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
+    body('confirm_password').exists().withMessage('Please confirm your password'),
+    body('date_of_birth').isDate().withMessage('Invalid date of birth'),
+    body('address').trim().escape()
   ],
   async (req, res) => {
     const errors = validationResult(req);
@@ -62,21 +62,28 @@ router.post(
       return res.redirect('/users/register');
     }
 
+    const { username, email, password, confirm_password, date_of_birth, address } = req.body;
+
+    if (password !== confirm_password) {
+      req.flash('error', 'Passwords do not match.');
+      return res.redirect('/users/register');
+    }
+
     try {
-      const { username, email, password } = req.body;
       const hashedPassword = await bcrypt.hash(password, 10);
       const userId = uuidv4();
+      const avatarPath = req.file ? `/uploads/avatars/${req.file.filename}` : null;
 
       const sql = `
-        INSERT INTO Users (user_id, username, email, password, created_at)
-        VALUES (?, ?, ?, ?, NOW())
+        INSERT INTO Users (user_id, name, email, password, created_at, date_of_birth, address, avatar, is_admin)
+        VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, 0)
       `;
 
-      db.query(sql, [userId, username, email, hashedPassword], (err, result) => {
+      db.query(sql, [userId, username, email, hashedPassword, date_of_birth, address, avatarPath], (err, result) => {
         if (err) {
           console.error('Database Insert Error:', err);
           if (err.code === 'ER_DUP_ENTRY') {
-            req.flash('error', 'That username or email is already in use.');
+            req.flash('error', 'That name or email is already in use.');
           } else {
             req.flash('error', 'Registration failed. Please try again.');
           }
@@ -92,7 +99,6 @@ router.post(
   }
 );
 
-
 /* GET login page */
 router.get('/login', checkNotAuthenticated, (req, res) => {
   const errorMessages = req.flash('error');
@@ -100,19 +106,18 @@ router.get('/login', checkNotAuthenticated, (req, res) => {
   res.redirect(`/LoginPage.html${error ? '?error=' + encodeURIComponent(error) : ''}`);
 });
 
-
-/* POST to login */
+/* POST login */
 router.post('/login', checkNotAuthenticated, passport.authenticate('local', {
   successRedirect: '/',
   failureRedirect: '/users/login',
   failureFlash: true
 }));
 
-/* DELETE to logout */
+/* DELETE logout */
 router.delete('/logout', (req, res, next) => {
-  req.logOut((err) => { // Add callback for async logout
+  req.logOut((err) => {
     if (err) return next(err);
-    return res.redirect('/users/login');
+    res.redirect('/users/login');
   });
 });
 

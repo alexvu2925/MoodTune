@@ -69,7 +69,6 @@ CREATE TABLE `Feedbacks` (
 
 LOCK TABLES `Feedbacks` WRITE;
 /*!40000 ALTER TABLE `Feedbacks` DISABLE KEYS */;
-INSERT INTO `Feedbacks` VALUES (1,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:05:28'),(2,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:05:53'),(3,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:05:53'),(4,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:05:56'),(5,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:09:04'),(6,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:09:21'),(7,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:09:21'),(8,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:09:23'),(9,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:09:24'),(10,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:09:24'),(11,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:09:25'),(12,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:11:01'),(13,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:11:01'),(14,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:11:01'),(15,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',1,NULL,NULL,'2025-06-10 07:11:02'),(16,'e24fe9b6-e959-41cf-823d-0c3f902ddbd4','undefined',0,NULL,NULL,'2025-06-10 07:12:03');
 /*!40000 ALTER TABLE `Feedbacks` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -213,7 +212,7 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `Users` WRITE;
 /*!40000 ALTER TABLE `Users` DISABLE KEYS */;
-INSERT INTO `Users` VALUES ('088eb93b-8cc3-4b8f-939f-0637b2110cb7','alex','alex@moodtune.com.au','$2b$10$7qSd3wXTjty7iQ9MEWu.w.9yszprXfKcGN6hk8fEgMq5YPoigXTYy','2025-05-17 23:53:34',NULL,NULL,NULL,0),('7b7906d1-4733-4404-9ec5-f397d8ea4fd4','admin2','admin@gmail.com','$2b$10$vU.QpLa8AoSXQTOhNbrOJ.dhghp0.Y3wybdUvpU.AyUUXKIJNM05e','2025-05-18 00:03:54',NULL,NULL,NULL,0),('bac9cfa3-b91d-4e01-ad93-ccb2f42573ff','admin3','admin2@gmail.com','$2b$10$00A3RG8P2bEgusGxU8XG5OKAWwoXd/8EnsUG2CEmxMS0Hv2KioiQC','2025-05-18 00:26:01',NULL,NULL,NULL,0),('e24fe9b6-e959-41cf-823d-0c3f902ddbd4','admin','admin@moodtune.com.au','$2b$10$bQM4y7QJBXWMeO2ZGoWv/eSY9jdf28dWeZLiHB1P7e8TYRubUuvye','2025-05-16 06:00:36',NULL,NULL,NULL,0);
+INSERT INTO `Users` VALUES ('3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','ADMIN MOODTUNE','admin@moodtune.com.au','$2b$10$To0Zkngq6ahwwZUfZAzvQ.oI2X9pie5MIgfJ5SJN.1lsxEX9QpDrS','2025-06-11 05:02:58','2000-01-01','University of Adelaide','/uploads/avatars/1749618178176-avatar.png',1);
 /*!40000 ALTER TABLE `Users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -226,4 +225,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-10  8:30:07
+-- Dump completed on 2025-06-11  5:07:35
