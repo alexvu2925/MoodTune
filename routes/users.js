@@ -32,6 +32,7 @@ function checkNotAuthenticated(req, res, next) {
 }
 
 // Initialize passport
+// **THE FIX IS HERE**: Corrected path to look one directory up for the config file.
 const initializePassport = require('../passport-config');
 initializePassport(passport);
 
@@ -124,17 +125,15 @@ router.delete('/logout', (req, res, next) => {
 // GET /users/status - Check authentication status
 router.get('/status', (req, res) => {
   if (req.isAuthenticated() && req.user) {
-    // If user is logged in, send back their data
     res.json({
       loggedIn: true,
       user: {
-        // Note: Your DB schema uses 'name' for the username column
+        user_id: req.user.user_id,
         username: req.user.name,
         email: req.user.email
       }
     });
   } else {
-    // If user is not logged in
     res.json({ loggedIn: false });
   }
 });
