@@ -163,6 +163,12 @@ body {
   text-decoration: underline;
 }
 
+.error-message {
+  color: #c53030;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
 /* Error Message Styling (Optional) */
 #error-message {
   color: #c53030; /* Red color for error messages */

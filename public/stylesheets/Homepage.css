@@ -257,24 +257,16 @@ button,
 
 /* Spotify Connect Button */
 .btn-spotify {
-  background-color: var(--secondary-color);
-  /* Spotify green */
-  color: var(--background-color);
-  /* Dark text on green button */
-  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.3);
-}
-
-.light-theme .btn-spotify {
-  color: var(--text-primary);
-  /* White text on light theme */
+  background-color: #1ed760; /* Spotify green */
+  color: #191414 !important; /* Spotify black for text */
+  box-shadow: 0 4px 20px rgba(30, 215, 96, 0.3);
 }
 
 .btn-spotify:hover {
-  background-color: var(--secondary-dark);
+  background-color: #1ac857;
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(0, 230, 118, 0.4);
+  box-shadow: 0 6px 24px rgba(30, 215, 96, 0.4);
 }
-
 
 /* Section Styles */
 .section-header {
@@ -329,13 +321,13 @@ header .container {
 }
 
 .title h1 {
-  /* Changed from .logo to .title to match HTML */
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-2xl);
   font-weight: 700;
-  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
   -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: transparent;
+  text-fill-color: transparent;
 }
 
 nav {
@@ -350,45 +342,36 @@ nav {
 }
 
 .nav-links li {
-  margin-right: 0;
+  margin: 0 var(--space-md);
 }
 
 .nav-links a {
-  color: var(--text-primary);
-  font-weight: 500;
   position: relative;
-  padding: 0 5px;
+  padding: var(--space-sm) 0;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .nav-links a.active,
 .nav-links a:hover {
-  color: var(--primary-color);
+  color: var(--text-primary);
 }
 
 .nav-links a.active::after,
 .nav-links a:hover::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
   width: 100%;
-  height: 2px;
-  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-  transform: scaleX(1);
-  transform-origin: left;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
 }
 
 .nav-links a::after {
   content: '';
   position: absolute;
-  bottom: -4px;
+  bottom: 0;
   left: 0;
-  width: 100%;
   height: 2px;
-  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+  width: 0;
+  background: var(--primary-color);
+  transition: var(--transition-medium);
 }
 
 .nav-actions {
@@ -714,6 +697,19 @@ nav {
   font-weight: 600;
 }
 
+.mood-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.mood-title {
+    color: var(--text-primary);
+    margin-top: var(--space-md);
+    font-weight: 500;
+    font-size: var(--font-size-md);
+    transition: color 0.3s ease;
+}
+
 /* Search Section Styles */
 .search-section {
   padding: var(--space-3xl) 0;
@@ -804,14 +800,13 @@ nav {
 }
 
 .search-result-item {
-  /* .glass-gradient class is applied from JS */
-  border-radius: var(--border-radius-lg);
+  background: var(--surface-color);
   padding: var(--space-lg);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+  transition: var(--transition-medium);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: transform var(--transition-fast);
 }
 
 .search-result-item:hover {
@@ -819,20 +814,17 @@ nav {
 }
 
 .result-artwork {
-  width: 150px;
-  /* Fixed size for artwork */
-  height: 150px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-lg);
   object-fit: cover;
-  margin-bottom: var(--space-md);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
 .result-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
+  flex-grow: 1;
 }
 
 .result-track-name {
@@ -848,14 +840,53 @@ nav {
   margin-bottom: var(--space-md);
 }
 
+.result-actions {
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+
 .result-spotify-link {
-  /* Uses .btn and .btn-secondary */
+  display: block;
+  width: 100%;
   margin-top: auto;
   /* Pushes button to bottom if items have varying text height */
 }
 
 .result-spotify-link i {
   margin-right: var(--space-sm);
+}
+
+/* Song Rating Buttons */
+.song-ratings-container {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.song-rating-button {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  width: 50px;
+  height: 50px;
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-lg);
+}
+
+.song-rating-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.light-theme .song-rating-button {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-theme .song-rating-button:hover {
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 /* Messages within search results area */
@@ -1036,4 +1067,29 @@ footer {
     grid-template-columns: 1fr;
     /* Stack results on very small screens */
   }
+}
+
+/* Theme Switcher Styles */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  margin-left: 1rem;
+}
+
+#theme-toggle-btn .fa-sun { display: none; }
+#theme-toggle-btn .fa-moon { display: block; }
+
+.light-theme #theme-toggle-btn .fa-sun { display: block; }
+.light-theme #theme-toggle-btn .fa-moon { display: none; }
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
 }

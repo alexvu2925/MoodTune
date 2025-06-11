@@ -73,22 +73,20 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="result-info">
           <h3 class="result-track-name">${track.name}</h3>
           <p class="result-artist-name">${track.artist}</p>
-          <a href="${track.spotify_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary result-spotify-link">
-            <i class="fab fa-spotify"></i> Listen on Spotify
-          </a>
+          <div class="result-actions">
+            <a href="${track.spotify_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary result-spotify-link">
+              <i class="fab fa-spotify"></i> Listen on Spotify
+            </a>
+            <div class="song-ratings-container">
+              <button class="song-rating-button like-btn" data-song-id="${track.id}" aria-label="Like">
+                <i class="fas fa-thumbs-up"></i>
+              </button>
+              <button class="song-rating-button dislike-btn" data-song-id="${track.id}" aria-label="Dislike">
+                <i class="fas fa-thumbs-down"></i>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="song-ratings-container">
-        <div class="song-rating">
-          <button class="song-rating-button like-btn" data-song-id="${track.id}" aria-label="Like">
-            <i class="fas fa-thumbs-up"></i>
-          </button>
-        </div>
-        <div class="song-rating">
-          <button class="song-rating-button dislike-btn" data-song-id="${track.id}" aria-label="Dislike">
-            <i class="fas fa-thumbs-down"></i>
-          </button>
-        </div>
-      </div>
       `;
 
       searchResultsArea.appendChild(resultItem);
