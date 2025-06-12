@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.querySelector('.close-btn');
     const userForm = document.getElementById('user-form');
     const modalTitle = document.getElementById('modal-title');
-    const passwordGroup = document.getElementById('password-group');
     const userIdInput = document.getElementById('user-id');
+    const passwordInput = document.getElementById('password');
 
     // --- Modal Handling ---
     const openModal = () => modal.style.display = 'flex';
@@ -15,8 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         userForm.reset();
         userIdInput.value = '';
         modalTitle.textContent = 'Add New User';
-        passwordGroup.style.display = 'block';
-        passwordGroup.querySelector('input').required = true;
+        if (passwordInput) passwordInput.required = true;
         openModal();
     };
 
@@ -32,22 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         const userId = userIdInput.value;
         const formData = new FormData(userForm);
-        const data = Object.fromEntries(formData.entries());
 
         const isEdit = !!userId;
         const url = isEdit ? `/admin/users/${userId}` : '/admin/users';
         const method = isEdit ? 'PUT' : 'POST';
 
-        // For edits, if password is blank, don't send it
-        if (isEdit && !data.password) {
-            delete data.password;
-        }
-
         try {
             const response = await fetch(url, {
                 method: method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: formData
             });
 
             if (!response.ok) {
@@ -75,19 +67,29 @@ document.addEventListener('DOMContentLoaded', () => {
         // Handle Edit
         if (target.classList.contains('edit-user-btn')) {
             const row = target.closest('tr');
-            const username = row.cells[1].textContent;
-            const email = row.cells[2].textContent;
+                const userId = target.dataset.userId;
 
-            userForm.reset();
-            modalTitle.textContent = 'Edit User';
-            userIdInput.value = userId;
-            document.getElementById('username').value = username;
-            document.getElementById('email').value = email;
+                // Optional: Fetch full user info from backend
+                const response = await fetch(`/admin/users/${userId}`);
+                if (!response.ok) {
+                alert('Failed to load user data.');
+                return;
+                }
+                const user = await response.json();
 
-            passwordGroup.style.display = 'block'; // Always show for edits
-            passwordGroup.querySelector('input').required = false; // Not required for edits
+                userForm.reset();
+                modalTitle.textContent = 'Edit User';
+                userIdInput.value = user.user_id;
+                document.getElementById('username').value = user.username || '';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('date_of_birth').value = user.date_of_birth || '';
+                document.getElementById('address').value = user.address || '';
+                document.getElementById('is_admin').checked = user.is_admin === 1;
 
-            openModal();
+                if (passwordInput) passwordInput.required = false;
+
+                openModal();
+
         }
 
         // Handle Delete

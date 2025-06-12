@@ -3,18 +3,18 @@ var router = express.Router();
 const spotifyApi = require('../spotify-api');
 const db = require('./db');
 
-// Route handler for the login endpoint
+// Route handler for the login endpoint (unchanged)
 router.get('/login', (req, res) => {
     if (!spotifyApi.getClientId()) {
         return res.status(500).send('Spotify API client ID is not configured. Please set CLIENT_ID in .env');
       }
       const scopes = ['user-read-private', 'user-read-email', 'user-read-playback-state', 'user-modify-playback-state'];
       const authUrl = spotifyApi.createAuthorizeURL(scopes);
-      console.log('Generated Spotify Auth URL:', authUrl); // Debug log
+      console.log('Generated Spotify Auth URL:', authUrl);
       res.redirect(authUrl);
     });
 
-// Route handler for the callback endpoint
+// Route handler for the callback endpoint (unchanged)
 router.get('/callback', (req, res) => {
   const error = req.query.error;
   const code = req.query.code;
@@ -30,21 +30,14 @@ router.get('/callback', (req, res) => {
     const refreshToken = data.body['refresh_token'];
     const expiresIn = data.body['expires_in'];
 
-    // Store tokens in the Spotify API instance
     spotifyApi.setAccessToken(accessToken);
     spotifyApi.setRefreshToken(refreshToken);
-
-    // Store tokens in the session for client-side use
     req.session.spotifyAccessToken = accessToken;
     req.session.spotifyRefreshToken = refreshToken;
 
     console.log('The access token is ' + accessToken);
-    console.log('The refresh token is ' + refreshToken);
-
-    // Redirect to the index page after successful login
     res.redirect('/');
 
-    // Refresh the access token periodically
     setInterval(async () => {
       try {
         const data = await spotifyApi.refreshAccessToken();
@@ -68,9 +61,8 @@ router.get('/search', async (req, res) => {
   if (!q || q.trim() === '') {
     return res.status(400).json({ message: 'Missing search query' });
   }
-
   if (!spotifyApi.getAccessToken()) {
-    return res.status(401).json({ message: 'Not authenticated with Spotify. Please login at /spotify/login' });
+    return res.status(401).json({ message: 'Not authenticated with Spotify.' });
   }
 
   try {
@@ -78,10 +70,12 @@ router.get('/search', async (req, res) => {
     const tracks = searchData.body.tracks.items;
 
     if (!tracks || tracks.length === 0) {
-      return res.json({ tracks: [] }); // Send empty list to match frontend
+      return res.json({ tracks: [] });
     }
 
+    // FIX: Added track.id to the mapped object
     const trackList = tracks.map(track => ({
+      id: track.id, // This was the missing piece of information
       name: track.name,
       artist: track.artists.map(artist => artist.name).join(', '),
       album: track.album.name,
@@ -89,26 +83,24 @@ router.get('/search', async (req, res) => {
       spotify_url: track.external_urls?.spotify || '#'
     }));
 
-    res.json({ tracks: trackList }); // 🚨 Make sure it's wrapped as { tracks: [...] }
+    res.json({ tracks: trackList });
   } catch (err) {
     console.error('Spotify Search Error:', err);
     res.status(500).json({ message: 'Error occurred during search' });
   }
 });
 
-// suggestions
+// Route handler for recommendations
 router.get('/recommendations', async (req, res) => {
   const { mood } = req.query;
 
   if (!mood || mood.trim() === '') {
     return res.status(400).json({ message: 'Missing mood keyword' });
   }
-
   if (!spotifyApi.getAccessToken()) {
-    return res.status(401).json({ message: 'Not authenticated with Spotify. Please login at /spotify/login' });
+    return res.status(401).json({ message: 'Not authenticated with Spotify.' });
   }
 
-  // Mood-to-keywords map
   const moodKeywords = {
     happy: 'feel good upbeat fun sunshine joy smile party cheerful celebration happy',
     sad: 'sad heartbreak lonely crying broken missing you lost sorrow tears pain',
@@ -116,8 +108,7 @@ router.get('/recommendations', async (req, res) => {
     relaxed: 'relaxed chill calm mellow smooth acoustic peaceful easy soft unwind',
     focused: 'focused concentration study lo-fi instrumental ambient deep work thinking coding'
   };
-
-  const keyword = moodKeywords[mood.toLowerCase()] || mood; // fallback to original mood word
+  const keyword = moodKeywords[mood.toLowerCase()] || mood;
 
   try {
     const searchData = await spotifyApi.searchTracks(keyword, { limit: 12, market: 'AU' });
@@ -127,7 +118,9 @@ router.get('/recommendations', async (req, res) => {
       return res.json({ tracks: [] });
     }
 
+    // FIX: Added track.id to the mapped object
     const results = tracks.map(track => ({
+      id: track.id, // This was the missing piece of information
       name: track.name,
       artist: track.artists.map(a => a.name).join(', '),
       album: track.album.name,
@@ -142,7 +135,8 @@ router.get('/recommendations', async (req, res) => {
   }
 });
 
-// Like a song
+
+ // Like a song
 router.post('/:id/like', (req, res) => {
   const songId = req.params.id;
   const userId = req.user ? req.user.user_id : null; // adjust based on your auth
@@ -160,7 +154,6 @@ router.post('/:id/like', (req, res) => {
     }
   );
 });
-
 // Dislike a song
 router.post('/:id/dislike', (req, res) => {
   const songId = req.params.id;
@@ -178,6 +171,5 @@ router.post('/:id/dislike', (req, res) => {
     }
   );
 });
-
 
 module.exports = router;

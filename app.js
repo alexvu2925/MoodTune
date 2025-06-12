@@ -8,6 +8,7 @@ const helmet = require('helmet');
 
 // Routers
 const adminRouter = require('./routes/admin');
+const profileRouter = require('./routes/profile');
 const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
 const spotifyRouter = require('./routes/spotify');
@@ -52,6 +53,7 @@ app.use(require('method-override')('_method'));
 // --- Mount Routers ---
 // This must come AFTER the middleware setup
 app.use('/admin', adminRouter);
+app.use('/profile', profileRouter);
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/spotify', spotifyRouter);

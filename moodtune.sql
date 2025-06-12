@@ -15,6 +15,28 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
+-- Table structure for table `SavedTracks`
+--
+
+DROP TABLE IF EXISTS `SavedTracks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SavedTracks` (
+  `saved_track_id` int NOT NULL AUTO_INCREMENT,
+  `user_id` char(36) NOT NULL,
+  `spotify_track_id` varchar(50) NOT NULL,
+  `track_name` varchar(200) DEFAULT NULL,
+  `artist` varchar(200) DEFAULT NULL,
+  `album` varchar(200) DEFAULT NULL,
+  `artwork` varchar(255) DEFAULT NULL,
+  `spotify_url` varchar(255) DEFAULT NULL,
+  `saved_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`saved_track_id`),
+  UNIQUE KEY `user_track_unique` (`user_id`,`spotify_track_id`),
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `SavedTracks_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `Users` (`user_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 --
 -- Table structure for table `Admin`
 --
@@ -30,7 +52,6 @@ CREATE TABLE `Admin` (
   PRIMARY KEY (`setting_id`),
   UNIQUE KEY `key` (`key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `Admin`
