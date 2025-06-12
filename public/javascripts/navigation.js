@@ -85,6 +85,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', onScroll);
 
+    // Mobile Navigation Toggle (Hamburger Menu)
+    const hamburger = document.querySelector('.hamburger');
+    const navLinksContainer = document.querySelector('.nav-links');
+
+    if (hamburger && navLinksContainer) {
+        // Toggle the visibility of the navigation links
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinksContainer.classList.toggle('active');
+        });
+
+        // Close the navigation menu when a link is clicked (useful on mobile)
+        navLinksContainer.querySelectorAll('a').forEach(navLink => {
+            navLink.addEventListener('click', () => {
+                if (navLinksContainer.classList.contains('active')) {
+                    navLinksContainer.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+        });
+    }
+
     // Initial call to set correct active state
     updateActiveNavLink();
 });
