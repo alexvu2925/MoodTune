@@ -23,7 +23,7 @@ router.get('/', checkAdmin, (req, res) => {
 // GET all users for the admin dashboard
 router.get('/users', checkAdmin, (req, res) => {
     // Note: your schema uses 'name' not 'username'. Correcting query.
-    const sql = 'SELECT user_id, name as username, email, created_at FROM Users';
+    const sql = 'SELECT user_id, name as username, email, date_of_birth, address, created_at FROM Users';
     db.query(sql, (err, results) => {
         if (err) {
             console.error('Database Query Error:', err);

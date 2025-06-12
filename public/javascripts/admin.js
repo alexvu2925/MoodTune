@@ -143,6 +143,8 @@ function renderUserTable(users) {
             <td>${user.user_id}</td>
             <td>${user.username}</td>
             <td>${user.email}</td>
+            <td>${user.date_of_birth ? user.date_of_birth.slice(0, 10) : ''}</td>
+            <td>${user.address || ''}</td>
             <td>${new Date(user.created_at).toLocaleString()}</td>
             <td class="actions-cell">
                 <button class="btn btn-edit edit-user-btn" data-user-id="${user.user_id}">
