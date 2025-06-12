@@ -13,44 +13,49 @@
 
 <body>
   <header class="header-glass">
-    <div class="container">
-      <div class="title">
-        <h1>MoodTune</h1>
-      </div>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#moods">Moods</a></li>
-          <li class="mobile-auth"><a href="/users/login">Log In</a></li>
-          <li class="mobile-auth"><a href="/users/register">Register</a></li>
-        </ul>
-        <div class="nav-actions">
-          <div class="auth-buttons logged-out">
-            <a href="/users/login" id="login-btn" class="btn-icon">Log In</a>
-            <a href="/users/register" id="register-btn" class="btn-primary">Register</a>
-          </div>
-          <div class="theme-switcher">
-            <button type="button" id="theme-toggle-btn" class="btn-icon">
-                <i class="fas fa-sun"></i>
-                <i class="fas fa-moon"></i>
-            </button>
-          </div>
-          <div class="auth-buttons logged-in" style="display: none;">
-            <a href="admin.html" id="profile-btn">Admin</a>
-            <form action="/users/logout?_method=DELETE" method="POST" class="logout-form-wrapper">
-              <button type="submit" class="btn btn-primary">Logout</button>
-            </form>
-          </div>
-          <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      </nav>
+  <div class="container">
+    <div class="title">
+      <h1>MoodTune</h1>
     </div>
-  </header>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#moods">Moods</a></li>
+      </ul>
+      <div class="nav-actions">
+        <!-- Visible when NOT logged in -->
+        <div class="auth-buttons logged-out">
+          <a href="/users/login" id="login-btn" class="btn-icon">Log In</a>
+          <a href="/users/register" id="register-btn" class="btn-primary">Register</a>
+        </div>
+
+        <!-- Theme toggle -->
+        <div class="theme-switcher">
+          <button type="button" id="theme-toggle-btn" class="btn-icon">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+
+        <!-- Visible when logged in -->
+        <div class="auth-buttons logged-in" style="display: none;">
+          <a href="admin.html" id="profile-btn">Profile</a>
+          <form action="/users/logout?_method=DELETE" method="POST" class="logout-form-wrapper">
+            <button type="submit" class="btn btn-primary">Logout</button>
+          </form>
+        </div>
+
+        <!-- Hamburger for mobile -->
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
 
   <section class="hero">
     <div class="container">
@@ -180,13 +185,14 @@
     </div>
   </footer>
 
-  <script src="/javascripts/navigation.js"></script>
-  <script src="/javascripts/theme-switcher.js"></script>
-  <script src="/javascripts/login-status.js"></script>
-  <script src="/javascripts/search-form.js"></script>
-  <script src="/javascripts/mood-selector.js"></script>
-  <script src="/javascripts/like-dislike.js"></script>
-  <script src="/javascripts/session-timeout.js"></script>
+<script src="/javascripts/navigation.js?v=3"></script>
+<script src="/javascripts/theme-switcher.js?v=3"></script>
+<script src="/javascripts/login-status.js?v=3"></script>
+<script src="/javascripts/search-form.js?v=3"></script>
+<script src="/javascripts/mood-selector.js?v=3"></script>
+<script src="/javascripts/like-dislike.js?v=3"></script>
+<script src="/javascripts/session-timeout.js?v=3"></script>
+
 
 </body>
 
