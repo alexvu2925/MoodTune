@@ -3,7 +3,24 @@ var router = express.Router();
 const spotifyApi = require('../spotify-api');
 const db = require('./db');
 
-// Route handler for the login endpoint (unchanged)
+/**
+ * Middleware to check if a user is authenticated for an API request.
+ * If not authenticated, it sends a 401 Unauthorized response with a JSON
+ * message, preventing further execution.
+ * @param {object} req The Express request object.
+ * @param {object} res The Express response object.
+ * @param {function} next The next middleware function.
+ */
+function checkApiAuthenticated(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+    res.status(401).json({ message: 'Please log in to rate songs.' });
+}
+
+
+// --- UNCHANGED ROUTES ---
+// (The /login, /callback, /search, and /recommendations routes remain the same as in your file)
 router.get('/login', (req, res) => {
     if (!spotifyApi.getClientId()) {
         return res.status(500).send('Spotify API client ID is not configured. Please set CLIENT_ID in .env');
@@ -14,7 +31,6 @@ router.get('/login', (req, res) => {
       res.redirect(authUrl);
     });
 
-// Route handler for the callback endpoint (unchanged)
 router.get('/callback', (req, res) => {
   const error = req.query.error;
   const code = req.query.code;
@@ -54,7 +70,6 @@ router.get('/callback', (req, res) => {
   });
 });
 
-// Route handler for the search endpoint
 router.get('/search', async (req, res) => {
   const { q } = req.query;
 
@@ -73,9 +88,8 @@ router.get('/search', async (req, res) => {
       return res.json({ tracks: [] });
     }
 
-    // FIX: Added track.id to the mapped object
     const trackList = tracks.map(track => ({
-      id: track.id, // This was the missing piece of information
+      id: track.id,
       name: track.name,
       artist: track.artists.map(artist => artist.name).join(', '),
       album: track.album.name,
@@ -90,7 +104,6 @@ router.get('/search', async (req, res) => {
   }
 });
 
-// Route handler for recommendations
 router.get('/recommendations', async (req, res) => {
   const { mood } = req.query;
 
@@ -118,9 +131,8 @@ router.get('/recommendations', async (req, res) => {
       return res.json({ tracks: [] });
     }
 
-    // FIX: Added track.id to the mapped object
     const results = tracks.map(track => ({
-      id: track.id, // This was the missing piece of information
+      id: track.id,
       name: track.name,
       artist: track.artists.map(a => a.name).join(', '),
       album: track.album.name,
@@ -136,37 +148,44 @@ router.get('/recommendations', async (req, res) => {
 });
 
 
- // Like a song
-router.post('/:id/like', (req, res) => {
-  const songId = req.params.id;
-  const userId = req.user ? req.user.user_id : null; // adjust based on your auth
-  if (!userId) return res.status(401).json({ error: 'Not authenticated' });
+// --- UPDATED LIKE/DISLIKE ROUTES ---
 
-  // Insert or update feedback
+// Like a song - Now protected by checkApiAuthenticated
+router.post('/:id/like', checkApiAuthenticated, (req, res) => {
+  const songId = req.params.id;
+  // The middleware guarantees req.user exists, so we can use it safely.
+  const userId = req.user.user_id;
+
   db.query(
     `INSERT INTO Feedbacks (user_id, spotify_track_id, thumbs_up)
      VALUES (?, ?, 1)
-     ON DUPLICATE KEY UPDATE thumbs_up=1`,
+     ON DUPLICATE KEY UPDATE thumbs_up = 1`,
     [userId, songId],
     (err) => {
-      if (err) return res.status(500).json({ error: 'DB error' });
+      if (err) {
+        console.error('DB error on like:', err);
+        return res.status(500).json({ message: 'Database error while liking song.' });
+      }
       res.json({ success: true });
     }
   );
 });
-// Dislike a song
-router.post('/:id/dislike', (req, res) => {
+
+// Dislike a song - Now protected by checkApiAuthenticated
+router.post('/:id/dislike', checkApiAuthenticated, (req, res) => {
   const songId = req.params.id;
-  const userId = req.user ? req.user.user_id : null;
-  if (!userId) return res.status(401).json({ error: 'Not authenticated' });
+  const userId = req.user.user_id;
 
   db.query(
     `INSERT INTO Feedbacks (user_id, spotify_track_id, thumbs_up)
      VALUES (?, ?, 0)
-     ON DUPLICATE KEY UPDATE thumbs_up=0`,
+     ON DUPLICATE KEY UPDATE thumbs_up = 0`,
     [userId, songId],
     (err) => {
-      if (err) return res.status(500).json({ error: 'DB error' });
+      if (err) {
+        console.error('DB error on dislike:', err);
+        return res.status(500).json({ message: 'Database error while disliking song.' });
+      }
       res.json({ success: true });
     }
   );
