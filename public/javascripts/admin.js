@@ -124,7 +124,7 @@ async function fetchUsers() {
         renderUserTable(users);
     } catch (error) {
         console.error('Error fetching users:', error);
-        document.getElementById('user-table-body').innerHTML = `<tr><td colspan="5">Failed to load users.</td></tr>`;
+        document.getElementById('user-table-body').innerHTML = `<tr><td colspan="7">Failed to load users.</td></tr>`;
     }
 }
 
@@ -133,7 +133,7 @@ function renderUserTable(users) {
     userTableBody.innerHTML = '';
 
     if (users.length === 0) {
-        userTableBody.innerHTML = `<tr><td colspan="5">No users found.</td></tr>`;
+        userTableBody.innerHTML = `<tr><td colspan="7">No users found.</td></tr>`;
         return;
     }
 
