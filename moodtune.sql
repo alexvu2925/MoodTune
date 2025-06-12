@@ -60,7 +60,7 @@ CREATE TABLE `Feedbacks` (
   PRIMARY KEY (`feedback_id`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `Feedbacks_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `Users` (`user_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -69,6 +69,7 @@ CREATE TABLE `Feedbacks` (
 
 LOCK TABLES `Feedbacks` WRITE;
 /*!40000 ALTER TABLE `Feedbacks` DISABLE KEYS */;
+INSERT INTO `Feedbacks` VALUES (17,'3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','undefined',1,NULL,NULL,'2025-06-12 01:26:13'),(18,'3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','undefined',0,NULL,NULL,'2025-06-12 01:26:14'),(19,'3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','undefined',1,NULL,NULL,'2025-06-12 01:26:14'),(20,'3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','undefined',0,NULL,NULL,'2025-06-12 01:26:15');
 /*!40000 ALTER TABLE `Feedbacks` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -212,7 +213,7 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `Users` WRITE;
 /*!40000 ALTER TABLE `Users` DISABLE KEYS */;
-INSERT INTO `Users` VALUES ('3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','ADMIN MOODTUNE','admin@moodtune.com.au','$2b$10$To0Zkngq6ahwwZUfZAzvQ.oI2X9pie5MIgfJ5SJN.1lsxEX9QpDrS','2025-06-11 05:02:58','2000-01-01','University of Adelaide','/uploads/avatars/1749618178176-avatar.png',1),('8b23ae53-3b3a-46f2-a78d-604b98474b2e','Alex Vu','alex@moodtune.com.au','$2b$10$j4gxrWkz4Bewdkz9M43d7eqmfwtTdjlPbBAsSEgmruYJkbdc5lZi.','2025-06-11 05:57:08','2005-09-02','Adelaide, SA','/uploads/avatars/1749621428116-avatar.webp',0);
+INSERT INTO `Users` VALUES ('3e71a8fe-aaf6-4ba2-a91f-3f0c79e54c26','ADMIN MOODTUNE','admin@moodtune.com.au','$2b$10$To0Zkngq6ahwwZUfZAzvQ.oI2X9pie5MIgfJ5SJN.1lsxEX9QpDrS','2025-06-11 05:02:58','2000-01-01','University of Adelaide','/uploads/avatars/1749618178176-avatar.png',1),('726c9eee-24f7-45af-9cc5-edb6b8db33d1','Phillips','phillips@moodtune.com.au','$2b$10$rpPf4d3gLhdXIEr6K0ojdOqtE90uKqEwShxuyVGTT3aX.K0p5/KCi','2025-06-12 05:58:34','2024-03-26','Blackwood, SA','/uploads/avatars/1749707914572-Smile Icon.png',1),('8b23ae53-3b3a-46f2-a78d-604b98474b2e','Alex Vu','alex@moodtune.com.au','$2b$10$j4gxrWkz4Bewdkz9M43d7eqmfwtTdjlPbBAsSEgmruYJkbdc5lZi.','2025-06-11 05:57:08','2005-09-02','Adelaide, SA','/uploads/avatars/1749621428116-avatar.webp',0);
 /*!40000 ALTER TABLE `Users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -225,4 +226,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-11  5:57:56
+-- Dump completed on 2025-06-12  5:59:19

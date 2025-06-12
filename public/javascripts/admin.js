@@ -67,18 +67,29 @@ document.addEventListener('DOMContentLoaded', () => {
         // Handle Edit
         if (target.classList.contains('edit-user-btn')) {
             const row = target.closest('tr');
-            const username = row.cells[1].textContent;
-            const email = row.cells[2].textContent;
+                const userId = target.dataset.userId;
 
-            userForm.reset();
-            modalTitle.textContent = 'Edit User';
-            userIdInput.value = userId;
-            document.getElementById('username').value = username;
-            document.getElementById('email').value = email;
+                // Optional: Fetch full user info from backend
+                const response = await fetch(`/admin/users/${userId}`);
+                if (!response.ok) {
+                alert('Failed to load user data.');
+                return;
+                }
+                const user = await response.json();
 
-            if (passwordInput) passwordInput.required = false;
+                userForm.reset();
+                modalTitle.textContent = 'Edit User';
+                userIdInput.value = user.user_id;
+                document.getElementById('username').value = user.username || '';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('date_of_birth').value = user.date_of_birth || '';
+                document.getElementById('address').value = user.address || '';
+                document.getElementById('is_admin').checked = user.is_admin === 1;
 
-            openModal();
+                if (passwordInput) passwordInput.required = false;
+
+                openModal();
+
         }
 
         // Handle Delete

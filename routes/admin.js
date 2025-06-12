@@ -33,6 +33,26 @@ router.get('/users', checkAdmin, (req, res) => {
     });
 });
 
+// GET a single user by ID (for editing)
+router.get('/users/:id', checkAdmin, (req, res) => {
+  const userId = req.params.id;
+  const sql = `
+    SELECT user_id, name AS username, email, date_of_birth, address, is_admin
+    FROM Users
+    WHERE user_id = ?
+  `;
+  db.query(sql, [userId], (err, results) => {
+    if (err) {
+      console.error('Fetch user error:', err);
+      return res.status(500).json({ message: 'Error fetching user data' });
+    }
+    if (results.length === 0) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    res.json(results[0]);
+  });
+});
+
 // CREATE a new user
 const multer = require('multer');
 const upload = multer({
@@ -82,27 +102,54 @@ router.post('/users', checkAdmin, upload.single('avatar'), async (req, res) => {
 
 
 // UPDATE a user's details
-router.put('/users/:id', checkAdmin, (req, res) => {
-    const { id } = req.params;
-    const { username, email } = req.body;
+router.put('/users/:id', checkAdmin, upload.single('avatar'), async (req, res) => {
+  const { id } = req.params;
+  const {
+    username, email, password, date_of_birth, address
+  } = req.body;
+  const is_admin = req.body.is_admin === 'on' ? 1 : 0;
 
-    if (!username || !email) {
-        return res.status(400).json({ message: 'Username and email are required.' });
+  if (!username || !email || !date_of_birth || !address) {
+    return res.status(400).json({ message: 'Missing required fields.' });
+  }
+
+  try {
+    let fields = ['name = ?', 'email = ?', 'date_of_birth = ?', 'address = ?', 'is_admin = ?'];
+    let values = [username, email, date_of_birth, address, is_admin];
+
+    // Optional: password update
+    if (password && password.length >= 6) {
+      const hashedPassword = await bcrypt.hash(password, 10);
+      fields.push('password = ?');
+      values.push(hashedPassword);
     }
 
-    // Correcting to use 'name' to match your database schema
-    const sql = 'UPDATE Users SET name = ?, email = ? WHERE user_id = ?';
-    db.query(sql, [username, email, id], (err, result) => {
-        if (err) {
-            console.error('Database Update Error:', err);
-            return res.status(500).json({ message: 'Error updating user.' });
-        }
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ message: 'User not found.' });
-        }
-        res.status(200).json({ message: 'User updated successfully.' });
+    // Optional: avatar update
+    if (req.file) {
+      const avatarPath = `/uploads/avatars/${req.file.filename}`;
+      fields.push('avatar = ?');
+      values.push(avatarPath);
+    }
+
+    values.push(id); // where clause value
+
+    const sql = `UPDATE Users SET ${fields.join(', ')} WHERE user_id = ?`;
+    db.query(sql, values, (err, result) => {
+      if (err) {
+        console.error('Database Update Error:', err);
+        return res.status(500).json({ message: 'Error updating user.' });
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ message: 'User not found.' });
+      }
+      res.status(200).json({ message: 'User updated successfully.' });
     });
+  } catch (err) {
+    console.error('Server Error:', err);
+    res.status(500).json({ message: 'Internal server error.' });
+  }
 });
+
 
 // DELETE a user
 router.delete('/users/:id', checkAdmin, (req, res) => {
