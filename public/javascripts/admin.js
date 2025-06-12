@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.querySelector('.close-btn');
     const userForm = document.getElementById('user-form');
     const modalTitle = document.getElementById('modal-title');
-    const passwordGroup = document.getElementById('password-group');
     const userIdInput = document.getElementById('user-id');
+    const passwordInput = document.getElementById('password');
 
     // --- Modal Handling ---
     const openModal = () => modal.style.display = 'flex';
@@ -15,8 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         userForm.reset();
         userIdInput.value = '';
         modalTitle.textContent = 'Add New User';
-        passwordGroup.style.display = 'block';
-        passwordGroup.querySelector('input').required = true;
+        if (passwordInput) passwordInput.required = true;
         openModal();
     };
 
@@ -32,22 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         const userId = userIdInput.value;
         const formData = new FormData(userForm);
-        const data = Object.fromEntries(formData.entries());
 
         const isEdit = !!userId;
         const url = isEdit ? `/admin/users/${userId}` : '/admin/users';
         const method = isEdit ? 'PUT' : 'POST';
 
-        // For edits, if password is blank, don't send it
-        if (isEdit && !data.password) {
-            delete data.password;
-        }
-
         try {
             const response = await fetch(url, {
                 method: method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: formData
             });
 
             if (!response.ok) {
@@ -84,8 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('username').value = username;
             document.getElementById('email').value = email;
 
-            passwordGroup.style.display = 'block'; // Always show for edits
-            passwordGroup.querySelector('input').required = false; // Not required for edits
+            if (passwordInput) passwordInput.required = false;
 
             openModal();
         }

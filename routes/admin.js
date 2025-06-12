@@ -34,32 +34,52 @@ router.get('/users', checkAdmin, (req, res) => {
 });
 
 // CREATE a new user
-router.post('/users', checkAdmin, async (req, res) => {
-    const { username, email, password } = req.body;
-    if (!username || !email || !password) {
-        return res.status(400).json({ message: 'Missing required fields.' });
-    }
-    try {
-        const hashedPassword = await bcrypt.hash(password, 10);
-        const userId = uuidv4();
-        // Correcting to use 'name' to match your database schema
-        const sql = 'INSERT INTO Users (user_id, name, email, password, created_at) VALUES (?, ?, ?, ?, NOW())';
-
-        db.query(sql, [userId, username, email, hashedPassword], (err, result) => {
-            if (err) {
-                console.error('Database Insert Error:', err);
-                if (err.code === 'ER_DUP_ENTRY') {
-                    return res.status(409).json({ message: 'Username or email already exists.' });
-                }
-                return res.status(500).json({ message: 'Error creating user.' });
-            }
-            res.status(201).json({ message: 'User created successfully.' });
-        });
-    } catch (error) {
-        console.error('Server Error:', error);
-        res.status(500).json({ message: 'Server error during user creation.' });
-    }
+const multer = require('multer');
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, 'public/uploads/avatars/'),
+    filename: (req, file, cb) => cb(null, `${Date.now()}-${file.originalname}`)
+  })
 });
+
+router.post('/users', checkAdmin, upload.single('avatar'), async (req, res) => {
+  const {
+    username, email, password, confirm_password,
+    date_of_birth, address
+  } = req.body;
+  const is_admin = req.body.is_admin === 'on' ? 1 : 0;
+
+  if (!username || !email || !password || !confirm_password || !date_of_birth || !address) {
+    return res.status(400).json({ message: 'All fields are required.' });
+  }
+
+  if (password !== confirm_password) {
+    return res.status(400).json({ message: 'Passwords do not match.' });
+  }
+
+  try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const userId = uuidv4();
+    const avatarPath = req.file ? `/uploads/avatars/${req.file.filename}` : null;
+
+    const sql = `
+      INSERT INTO Users (user_id, name, email, password, created_at, date_of_birth, address, avatar, is_admin)
+      VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, ?)
+    `;
+
+    db.query(sql, [userId, username, email, hashedPassword, date_of_birth, address, avatarPath, is_admin], (err, result) => {
+      if (err) {
+        console.error('Database Insert Error:', err);
+        return res.status(500).json({ message: 'Error creating user.' });
+      }
+      res.status(201).json({ message: 'User created successfully.' });
+    });
+  } catch (err) {
+    console.error('Server Error:', err);
+    res.status(500).json({ message: 'Internal server error.' });
+  }
+});
+
 
 // UPDATE a user's details
 router.put('/users/:id', checkAdmin, (req, res) => {
