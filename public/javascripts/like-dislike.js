@@ -4,6 +4,10 @@
  * @param {'info' | 'success' | 'error'} type The type of toast, for styling.
  */
 function showToast(message, type = 'info') {
+    // Remove any existing toasts
+    const existingToasts = document.querySelectorAll('.toast');
+    existingToasts.forEach(toast => toast.remove());
+
     // Create the toast element
     const toast = document.createElement('div');
     // Basic styling and the type-specific class
@@ -13,16 +17,21 @@ function showToast(message, type = 'info') {
     // Add it to the body
     document.body.appendChild(toast);
 
-    // Animate it into view
+    // Animate it into view with a slight delay for better effect
     setTimeout(() => {
         toast.classList.add('show');
-    }, 100);
+    }, 50);
 
-    // After 3 seconds, fade it out and then remove it from the DOM
+    // After 3.5 seconds, fade it out and then remove it from the DOM
     setTimeout(() => {
         toast.classList.remove('show');
-        toast.addEventListener('transitionend', () => toast.remove());
-    }, 3000);
+        // Wait for transition to complete before removing
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.remove();
+            }
+        }, 400);
+    }, 3500);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -41,18 +50,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             card.dataset.likeDislikeAttached = 'true';
 
-            const { songId } = card.dataset;
             const ratings = card.querySelectorAll('.song-rating');
-            if (ratings.length < 2 || !songId) {
+            if (ratings.length < 2) {
                 return; // Skip if the card is incomplete
             }
 
             const likeRating = ratings[0];
             const dislikeRating = ratings[1];
 
+            // Get song ID from the first button (they should both have the same song ID)
+            const likeButton = likeRating.querySelector('.song-rating-button');
+            const dislikeButton = dislikeRating.querySelector('.song-rating-button');
+
+            if (!likeButton || !dislikeButton) {
+                return; // Skip if buttons are missing
+            }
+
+            const songId = likeButton.dataset.songId || dislikeButton.dataset.songId;
+            if (!songId) {
+                console.warn('Song ID not found on buttons:', card);
+                return; // Skip if song ID is missing
+            }
+
             ratings.forEach((rating) => {
                 const button = rating.querySelector('.song-rating-button');
-                button.addEventListener('click', async () => {
+                button.addEventListener('click', async (event) => {
+                    event.preventDefault();
+
                     // Don't do anything if the button is already selected
                     if (rating.classList.contains('song-rating-selected')) {
                         return;
@@ -72,6 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             // Deselect the other button
                             const otherRating = rating === likeRating ? dislikeRating : likeRating;
                             otherRating.classList.remove('song-rating-selected');
+
+                            // Show success message with appropriate color
+                            const actionText = action === 'like' ? 'liked' : 'disliked';
+                            const toastType = action === 'like' ? 'success' : 'error';
+                            showToast(`Song ${actionText} successfully!`, toastType);
                         } else {
                             // If the server returned an error (e.g., 401 Not Authenticated)
                             const errorData = await response.json();

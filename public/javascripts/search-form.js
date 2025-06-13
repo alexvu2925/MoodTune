@@ -92,4 +92,9 @@ function displaySearchResults(data, container) {
         `;
         container.appendChild(resultItem);
     });
+
+    // Set up like/dislike buttons for the newly created results
+    if (typeof window.setupLikeDislikeButtons === 'function') {
+        window.setupLikeDislikeButtons(container);
+    }
 }
