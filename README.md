@@ -5,15 +5,60 @@ MoodTune is a Node.js and Express web application that connects your mood with S
 ## Setup
 
 1. **Install dependencies**
+   
+   Install a package for managing user sessions
    ```bash
-   npm install
+   npm install express-session
    ```
-2. **Create a `.env` file** in the project root with values for the following variables:
+   Allows universally unique identifiers generation
+   ```bash
+   npm install uuid 
+   ```
+   Allows password hashing for security
+   ```bash
+   npm install bcrypt
+   ```
+   Allows communication between the application and Spotify
+   ```bash
+   npm install spotify-web-api-node
+   ```
+   Install a security package to prevent XSS, clickjacking, etc.
+   ```bash
+   npm install helmet
+   ```
+   Install middleware to handle file uploads
+   ```bash
+   npm install multer
+   ```
+2. **Setting Up the MySQL Database**
+   
+   Start the MySQL database
+   ```bash
+   sudo service mysql start
+   ```
+
+   Log into MySQL shell and changes the authentication method for the root user. Access password: alex
+   ```bash
+   sudo mysql -u root -p
+   ```
+   ```bash
+   ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'alex';
+   FLUSH PRIVILEGES;
+   EXIT;
+   ```
+   Create a new, empty database named moodtune.
+   ```bash
+   mysql -u root -p -e "CREATE DATABASE moodtune"
+   ```
+   Load the SQL script from a specified path and import into moodtune database.
+   ```bash
+   mysql -u root -p moodtune < 'path to moodtune.sql'
+   ```
+4. **Create a `.env` file** in the project root with values for the following variables:
    - `SESSION_SECRET` – secret for Express sessions
    - `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` – MySQL connection settings
    - `CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URL` – Spotify API credentials
-3. **Import the database schema** using `moodtune.sql` into your MySQL server.
-4. **Run the app**
+5. **Start the application server**
    ```bash
    npm start
    ```
