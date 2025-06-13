@@ -249,9 +249,6 @@ button,
 }
 
 .btn-icon {
-  /* Match .auth-buttons a.btn-primary */
-  /* Add other styles if you want it to look like a distinct icon button,
-     or remove this class if it should just be a plain link */
   padding: 8px 16px;
 }
 
@@ -407,20 +404,16 @@ nav {
   color: var(--primary-color);
 }
 
-/* Style for <a> tags that should look like primary buttons (e.g., Register) */
+/* Style for tags that should look like primary buttons (e.g., Register) */
 .auth-buttons a.btn-primary {
   padding: 8px 16px;
   /* Specific padding for header buttons */
   border-radius: var(--border-radius-md);
-  /* from .btn */
-  /* background-color and color come from .btn-primary */
 }
 
-/* Style for <button> elements that should look like primary buttons (e.g., Logout) */
+/* Style for <button> elements that should look like primary buttons */
 .auth-buttons button.btn-primary {
   padding: 8px 16px;
-  /* Match the <a> version */
-  /* Other styles from .btn and .btn-primary apply */
 }
 
 .logout-form-wrapper {
@@ -725,7 +718,6 @@ nav {
 }
 
 .search-container {
-  /* This is the <form> element */
   display: flex;
   gap: var(--space-md);
   align-items: center;
@@ -764,7 +756,6 @@ nav {
   background-color: rgba(0, 0, 0, 0.03);
   border: 1px solid rgba(0, 0, 0, 0.1);
   color: var(--text-primary);
-  /* Ensure text color is correct in light theme */
 }
 
 .light-theme #search-query-input::placeholder {
@@ -779,10 +770,7 @@ nav {
 
 /* Search button styling (already uses .btn and .btn-primary) */
 #search-submit-btn {
-  /* ID from index.html */
   min-width: 100px;
-  /* Adjusted min-width slightly */
-  /* Other styles come from .btn and .btn-primary */
 }
 
 /* Search Results Area Styling */
@@ -819,7 +807,6 @@ nav {
 
 .result-artwork {
   width: 150px;
-  /* Fixed size for artwork */
   height: 150px;
   border-radius: var(--border-radius-md);
   object-fit: cover;
@@ -852,7 +839,6 @@ nav {
 }
 
 .result-spotify-link {
-  /* Uses .btn and .btn-secondary */
   margin-bottom: var(--space-md);
 }
 
@@ -871,14 +857,14 @@ nav {
 .song-rating {
   display: flex;
   align-items: center;
-  flex: 1; /* Make buttons take equal space */
+  flex: 1;
 }
 
 .song-rating-button {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--border-radius-sm);
-  width: 100%; /* Take full width of container */
+  width: 100%;
   height: 36px;
   display: flex;
   align-items: center;
@@ -887,6 +873,82 @@ nav {
   transition: all 0.3s ease;
   color: var(--text-secondary);
   font-size: 14px;
+}
+
+.sort-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-xl) auto 0;
+  max-width: 350px;
+  color: var(--text-secondary);
+}
+
+.sort-controls label {
+  font-weight: 500;
+  font-size: var(--font-size-md);
+}
+
+.custom-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  flex-grow: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  padding-right: var(--space-2xl);
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: var(--transition-medium);
+  outline: none;
+
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  background-size: 1em;
+}
+
+.custom-select:hover {
+  border-color: var(--primary-color);
+}
+
+.custom-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.2);
+}
+
+/* Dropdown options */
+.custom-select option {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Light Theme Adjustments */
+.light-theme .sort-controls {
+  color: var(--text-secondary);
+}
+
+.light-theme .custom-select {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23212121' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.light-theme .custom-select:focus {
+    box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.15);
+}
+
+.light-theme .custom-select option {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
 }
 
 .light-theme .song-rating-button {
@@ -939,7 +1001,6 @@ nav {
 /* Messages within search results area */
 .search-message {
   grid-column: 1 / -1;
-  /* Make message span all columns if grid is active */
   text-align: center;
   color: var(--text-secondary);
   padding: var(--space-xl) 0;
@@ -952,16 +1013,12 @@ nav {
   font-weight: 500;
 }
 
-
 /* Footer Styles */
 footer {
   padding: var(--space-2xl) 0 var(--space-3xl);
   position: relative;
   margin-top: var(--space-2xl);
 }
-
-/* Removed .footer-content specific grid as it's empty in HTML */
-/* Removed .footer-links as it's not in HTML */
 
 .footer-bottom {
   display: flex;
@@ -972,12 +1029,10 @@ footer {
   color: var(--text-tertiary);
   font-size: var(--font-size-sm);
   border-top: 1px solid var(--glass-border);
-  /* Add a subtle separator */
 }
 
 .footer-bottom p {
   margin-bottom: 0;
-  /* Remove bottom margin for flex alignment */
 }
 
 .footer-bottom a {
@@ -1300,7 +1355,7 @@ footer {
 }
 
 .toast-success::before {
-  content: '\f164'; /* fa-thumbs-up */
+  content: '\f164';
 }
 
 /* Error Toast - Red Theme */
@@ -1311,7 +1366,7 @@ footer {
 }
 
 .toast-error::before {
-  content: '\f165'; /* fa-thumbs-down */
+  content: '\f165';
 }
 
 /* Info Toast - Blue Theme */
@@ -1322,7 +1377,7 @@ footer {
 }
 
 .toast-info::before {
-  content: '\f05a'; /* fa-info-circle */
+  content: '\f05a';
 }
 
 /* Light Theme Adjustments */
