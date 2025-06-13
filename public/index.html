@@ -113,6 +113,13 @@
           <button type="button" class="mood-card glass-gradient" data-mood="relaxed"><span class="mood-icon"><i class="fas fa-couch"></i></span><span class="mood-title">Relaxed</span></button>
           <button type="button" class="mood-card glass-gradient" data-mood="focused"><span class="mood-icon"><i class="fas fa-brain"></i></span><span class="mood-title">Focused</span></button>
       </div>
+      <div class="sort-controls" style="margin-bottom: 1rem;">
+        <label for="sort-order">Sort by:</label>
+        <select id="sort-order">
+          <option value="asc" selected>Track Name A–Z</option>
+          <option value="desc">Track Name Z–A</option>
+        </select>
+      </div>
       <div id="recommendation-results" class="search-results-container"></div>
     </div>
   </section>
